@@ -1,2 +1,57 @@
-# poe2-community-tree-atlas
-Community-driven reconstruction of the Path of Exile 2 1.0 passive skill tree, with interactive mapping and developer-friendly data exports.
+# PoE2 Passive Tree Community Atlas
+
+An unofficial, non-commercial community effort to reconstruct the Path of Exile 2 1.0 preview passive tree from public preview material and the historical 0.5 tree. Built with AI assistance, maintained by Solskar.
+
+**Status: experimental preview v0.1.0 (Atlas V7.2).** Not affiliated with or endorsed by Grinding Gear Games. Not an official tree, a data leak, or a supported Path of Building import.
+
+## Use the Atlas
+
+- Once GitHub Pages is enabled, open the [interactive Atlas](https://solskar.github.io/poe2-community-tree-atlas/).
+- Alternatively, download `index.html` from the repository and open it in a modern desktop browser. It is self-contained and does not require a server, installation or game account.
+- The default interface language is English; French is also available.
+
+![Atlas preview](docs/atlas-preview.png)
+
+## Why this project exists
+
+Many preview icons and cluster shapes appear similar to the historical tree, while some passives and jewel sockets appear to have moved or changed. The goal is to turn visual evidence into a machine-readable dataset, keeping assumptions separate from observations.
+
+Initial baseline (2026-11-30):
+
+| Item | Count |
+| --- | ---: |
+| Historical allocatable nodes/markers in filtered reference | 3,910 |
+| Historical edges in filtered reference | 4,541 |
+| Visual matches reported by maintainer | 1,066 |
+| Uncertain matches | 69 |
+| Probable passive-to-socket replacements | 2 |
+| Annotated preview socket candidates | 60 |
+| Explicitly confirmed community edges | 0 |
+
+A visual match does not establish that the node's name, modifiers, numerical values, or connections stayed the same. In particular, historical edges are projections, not confirmed preview edges. This is a partial reconstruction, not a complete allocatable tree.
+
+## Contribute
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Use the Atlas to match nodes, classify new ones, edit observed tooltip text, map connections, or review uncertain matches. Export **My contribution** as JSON and submit it in a [contribution issue](https://github.com/Solskar/poe2-community-tree-atlas/issues/new?template=contribution.md) once the repository is public. Do not include private information. Contributions are reviewed before they enter the maintained dataset; conflicting proposals do not overwrite existing observations automatically.
+
+## For developers
+
+- [Generic graph JSON](data/community-tree.json): node coordinates, annotations, observed and projected edges, confirmed adjacency and confidence metadata.
+- [PoB-oriented preview fragment](data/pob-preview-fragment.json): PoB-shaped node records with synthetic IDs and approximate geometry. **Not directly loadable in PoB.**
+- [PoB export documentation](docs/POB_EXPORT_FORMAT.md) and [data guide](docs/DATA_FORMAT.md).
+
+Both published JSON snapshots are initial baseline exports; use the in-app export buttons for a current reviewed workspace. The initial PoB fragment contains 1,195 documented markers and 1,203 projected historical edges, but zero explicitly confirmed edges. IDs are local to the Atlas, not official game IDs. No observed tooltip statistics were entered in this initial fragment.
+
+## Inspect or rebuild the application
+
+`index.html` is the generated, standalone distribution. The readable application logic is in `src/app.js`; markup and CSS are in `src/template.html`; the input data and third-party visuals are separate under `data/` and `assets/`.
+
+To regenerate exactly the bundled HTML, run `python scripts/build.py` with Python 3 (standard library only). The script recomputes the inline-script CSP hash. No npm dependencies, downloads or build-time network access are needed. Compare the rebuilt file with the published SHA-256 manifest. Do not manually edit the generated script without rebuilding its CSP hash.
+
+## Privacy and security
+
+The Atlas has no account, analytics, backend or application-initiated network connection. Browser storage, if available, is local to your browser and origin. Import/export uses local JSON files. GitHub Pages itself is hosted by GitHub and is subject to its own privacy policies; opening the hosted site is a network request. Contributions submitted to a public issue are public. See [SECURITY.md](SECURITY.md) for limitations and reporting.
+
+## Credits and rights
+
+See [CREDITS.md](CREDITS.md) for data and asset provenance and scope. No license in this repository grants rights to third-party game assets. The maintainer must finalize the code/data licensing decision and source attribution before public release.

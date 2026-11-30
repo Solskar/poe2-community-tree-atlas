@@ -1,0 +1,10 @@
+# Credits and third-party resources
+
+- **Grinding Gear Games:** Path of Exile 2, the game artwork and historical passive tree data and icons. Historical reference: [official PoE2 skill tree export](https://github.com/grindinggear/poe2-skilltree-export), snapshot commit `bd87e6512c92b868542eddfb1ba4ea8b6dc2da36` (archive metadata). Historical data is filtered, with coordinates adapted for this Atlas. Icon sheet is a derived atlas of the original icons.
+- **Preview material:** the embedded beta tree image was supplied by the maintainer from public preview material associated with ExileCon. Socket annotations and manual mappings were compiled from public screenshots and visual comparisons. Exact original video/image URLs, authors and timestamps are still to be added by the maintainer; this is not a complete source attribution list.
+- **Path of Building Community for PoE2:** [project](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), historical 0.5 code/data layout used as a format reference for our developer export. No claim of affiliation, endorsement or direct import compatibility. The package does not include the local PoB source archive.
+- **Solskar:** project initiation, visual node matches and maintenance. Application developed with AI assistance. Future contributors may be acknowledged by their chosen public pseudonym.
+
+This product isn't affiliated with or endorsed by Grinding Gear Games in any way. It is an unofficial non-commercial project. All game names, marks, art and other third-party materials remain subject to their respective owners' rights and terms. A proposed license for the original application code does not cover the historical tree data, game icons, screenshots or other third-party material.
+
+The maintainer indicates that exploitation of these resources is permitted. Independent written redistribution permission was not established during package preparation; the maintainer should retain the relevant basis and complete attribution before making this repository public.

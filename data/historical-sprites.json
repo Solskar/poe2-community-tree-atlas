@@ -1,0 +1,2402 @@
+{
+  "normalInactive:Art/2DArt/SkillIcons/passives/firedamagestr.png": [
+    986,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/firedamagestr.png": [
+    833,
+    1105,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/avoidchilling.png": [
+    0,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/avoidchilling.png": [
+    539,
+    1056,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/dmgreduction.png": [
+    748,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ThornsNotable1.png": [
+    392,
+    958,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ThornsNode1.png": [
+    578,
+    136,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/MasteryBlank.png": [
+    68,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/firedamageint.png": [
+    784,
+    1105,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/LightningDamagenode.png": [
+    294,
+    664,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/plusattribute.png": [
+    714,
+    204,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/firedamageint.png": [
+    952,
+    170,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/LightningDamagenode.png": [
+    918,
+    68,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/AreaDmgNode.png": [
+    340,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/AreaDmgNode.png": [
+    294,
+    321,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/DruidShapeshiftWolfNotable.png": [
+    0,
+    517,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/DruidShapeshiftWolfNode.png": [
+    850,
+    34,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/FireDamagenode.png": [
+    204,
+    68,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/FireDamagenode.png": [
+    637,
+    517,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/shieldblock.png": [
+    986,
+    204,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/IncreasedPhysicalDamage.png": [
+    612,
+    68,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/IncreasedPhysicalDamage.png": [
+    686,
+    566,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ArmourAndEnergyShieldNode.png": [
+    374,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ArmourAndEnergyShieldNode.png": [
+    343,
+    321,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/shieldblock.png": [
+    343,
+    1203,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/areaofeffect.png": [
+    850,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/areaofeffect.png": [
+    294,
+    1056,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/MeleeAoENode.png": [
+    102,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MeleeAoENode.png": [
+    882,
+    664,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/macedmg.png": [
+    408,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/macedmg.png": [
+    539,
+    1154,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/KeystoneAvatarOfFire.png": [
+    884,
+    1301,
+    68,
+    69
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/KeystoneBloodMagic.png": [
+    952,
+    1301,
+    68,
+    69
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/dmgreduction.png": [
+    392,
+    1105,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/Rage.png": [
+    102,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/Rage.png": [
+    294,
+    811,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/DruidRageKeystone.png": [
+    340,
+    1301,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/lifeleech.png": [
+    272,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/lifeleech.png": [
+    343,
+    1154,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/DruidShapeshiftBearNotable.png": [
+    980,
+    468,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/DruidShapeshiftBearNode.png": [
+    816,
+    34,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/WarCryEffect.png": [
+    646,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/WarCryEffect.png": [
+    882,
+    958,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/lightningstr.png": [
+    374,
+    204,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/fireresist.png": [
+    0,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ElementalResistance2.png": [
+    245,
+    517,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/coldresist.png": [
+    374,
+    170,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ElementalDominion2.png": [
+    986,
+    34,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ElementalDominion2.png": [
+    196,
+    517,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/FireResistNode.png": [
+    238,
+    68,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/LightningResistNode.png": [
+    952,
+    68,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ColdResistNode.png": [
+    510,
+    34,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/totemandbrandlife.png": [
+    136,
+    238,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/totemandbrandlife.png": [
+    686,
+    1203,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/minionlife.png": [
+    612,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/minionlife.png": [
+    784,
+    1154,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/life1.png": [
+    238,
+    204,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/stunstr.png": [
+    68,
+    238,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/stunstr.png": [
+    637,
+    1203,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ArmourElementalDamageEnergyShieldRecharge.png": [
+    510,
+    0,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ElementalResistance2.png": [
+    0,
+    68,
+    34,
+    34
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/DruidAnimism.png": [
+    272,
+    1301,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/lifepercentage.png": [
+    306,
+    204,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/Inquistitor/IncreasedElementalDamageAttackCasteSpeed.png": [
+    714,
+    68,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/Inquistitor/IncreasedElementalDamageAttackCasteSpeed.png": [
+    294,
+    615,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/damageaxe.png": [
+    578,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/damageaxe.png": [
+    147,
+    1105,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/blockstr.png": [
+    170,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/blockstr.png": [
+    588,
+    1056,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ArmourElementalDamageEnergyShieldRecharge.png": [
+    588,
+    321,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ArmourBreak2BuffIcon.png": [
+    490,
+    321,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ArmourBreak1BuffIcon.png": [
+    442,
+    0,
+    34,
+    34
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/liferegentoenergyshield.png": [
+    0,
+    1439,
+    68,
+    69
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/KeystonePainAttunement.png": [
+    340,
+    1370,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/CompanionsNode1.png": [
+    544,
+    34,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/CompanionsNode1.png": [
+    343,
+    419,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/DruidShapeshiftWyvernNode.png": [
+    884,
+    34,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/DruidShapeshiftWyvernNotable.png": [
+    49,
+    517,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/plusstrength.png": [
+    147,
+    1203,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/chargestr.png": [
+    306,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/chargestr.png": [
+    833,
+    1056,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/GiantBloodKeystone.png": [
+    612,
+    1301,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/chargeint.png": [
+    272,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/chargeint.png": [
+    784,
+    1056,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/PhysicalDamageNode.png": [
+    918,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/PhysicalDamageNode.png": [
+    539,
+    762,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/plusstrength.png": [
+    850,
+    204,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/criticalstrikechance.png": [
+    442,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/criticalstrikechance.png": [
+    0,
+    1105,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/minionstr.png": [
+    646,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/minionstr.png": [
+    833,
+    1154,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/RageNotable.png": [
+    343,
+    811,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/firedamage.png": [
+    918,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/firedamage.png": [
+    735,
+    1105,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/KeystoneResoluteTechnique.png": [
+    408,
+    1370,
+    68,
+    69
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/manaregeneration.png": [
+    637,
+    1154,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/manaregeneration.png": [
+    476,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/lifepercentage.png": [
+    392,
+    1154,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/colddamage.png": [
+    340,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/colddamage.png": [
+    882,
+    1056,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/elementaldamage.png": [
+    782,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/stun2h.png": [
+    588,
+    1203,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/stun2h.png": [
+    34,
+    238,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/flaskstr.png": [
+    102,
+    204,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/flaskint.png": [
+    68,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/flaskint.png": [
+    0,
+    1154,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/flaskstr.png": [
+    49,
+    1154,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/life1.png": [
+    294,
+    1154,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/totemmax.png": [
+    68,
+    1439,
+    68,
+    69
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/elementaldamage.png": [
+    490,
+    1105,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ColdDamagenode.png": [
+    408,
+    34,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/MiracleMaker.png": [
+    238,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MiracleMaker.png": [
+    245,
+    713,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ChannellingSpeed.png": [
+    204,
+    34,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ChannellingDamage.png": [
+    0,
+    419,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ChannellingDamage.png": [
+    170,
+    34,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/castspeed.png": [
+    204,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/castspeed.png": [
+    686,
+    1056,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/LifeRecoupNode.png": [
+    196,
+    664,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/LifeRecoupNode.png": [
+    850,
+    68,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/MinionsandManaNode.png": [
+    204,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MinionsandManaNode.png": [
+    196,
+    713,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/mana.png": [
+    588,
+    1154,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ReducedSkillEffectDurationNode.png": [
+    170,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ReducedSkillEffectDurationNode.png": [
+    441,
+    811,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/Blood2.png": [
+    0,
+    34,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/icongroundslam.png": [
+    98,
+    272,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/icongroundslam.png": [
+    34,
+    0,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ColdAndFireHybridNotable.png": [
+    374,
+    34,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/accuracystr.png": [
+    816,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/accuracystr.png": [
+    245,
+    1056,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/accuracydex.png": [
+    782,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/accuracydex.png": [
+    196,
+    1056,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/auraeffect.png": [
+    986,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/auraeffect.png": [
+    490,
+    1056,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ShieldNodeOffensive.png": [
+    272,
+    136,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/DruidGenericShapeshiftNode.png": [
+    782,
+    34,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/DruidGenericShapeshiftNotable.png": [
+    931,
+    468,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/LifeandMana.png": [
+    884,
+    68,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/LifeandMana.png": [
+    245,
+    664,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ShieldNodeOffensive.png": [
+    931,
+    811,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/manastr.png": [
+    686,
+    1154,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ArmourBreak1BuffIcon.png": [
+    441,
+    321,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/damage.png": [
+    510,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/damage.png": [
+    49,
+    1105,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/onehanddamage.png": [
+    680,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/onehanddamage.png": [
+    931,
+    1154,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/2handeddamage.png": [
+    68,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/2handeddamage.png": [
+    147,
+    272,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/manastr.png": [
+    510,
+    204,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ProjectileDmgNode.png": [
+    34,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ProjectileDmgNotable.png": [
+    147,
+    811,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/heroicspirit.png": [
+    952,
+    1370,
+    68,
+    69
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/DruidAlternateEnergyShield.png": [
+    204,
+    1301,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/attackspeed.png": [
+    884,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/InstillationsNotable1.png": [
+    343,
+    615,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/InstillationsNode1.png": [
+    748,
+    68,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNode.png": [
+    952,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNode.png": [
+    588,
+    762,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/attackspeed.png": [
+    392,
+    1056,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/PuppeteerNode.png": [
+    68,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/PuppeteerNoteble.png": [
+    245,
+    811,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/IncreasedAttackDamageNotable.png": [
+    490,
+    566,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/IncreasedAttackDamageNode.png": [
+    544,
+    68,
+    34,
+    34
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/KeystoneUnwaveringStance.png": [
+    476,
+    1370,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/miniondamageBlue.png": [
+    578,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/miniondamageBlue.png": [
+    735,
+    1154,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/projectilespeed.png": [
+    952,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/projectilespeed.png": [
+    294,
+    1203,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.png": [
+    884,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/PhysicalDamageChaosNode.png": [
+    490,
+    762,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/BulwarkKeystone.png": [
+    0,
+    1301,
+    68,
+    69
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/EnergyShieldNode.png": [
+    343,
+    517,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/EnergyShieldNode.png": [
+    34,
+    68,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/WitchBoneStorm.png": [
+    0,
+    0,
+    34,
+    34
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/KeystoneElementalEquilibrium.png": [
+    204,
+    1370,
+    68,
+    69
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/damagespells.png": [
+    196,
+    1105,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/damagespells.png": [
+    646,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/WitchBoneStorm.png": [
+    49,
+    272,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/BannerAreaNotable.png": [
+    294,
+    370,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/BannerResourceAreaNode.png": [
+    986,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/DruidGenericShapeshiftNode.png": [
+    882,
+    468,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/damage_blue.png": [
+    98,
+    1105,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/damagesword.png": [
+    294,
+    1105,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/PhysicalDamageOverTimeNotable.png": [
+    637,
+    762,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/damage_blue.png": [
+    544,
+    170,
+    34,
+    34
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/DruidWildsurgeIncantation.png": [
+    408,
+    1301,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ArchonGeneric.png": [
+    272,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ArchonGenericNotable.png": [
+    196,
+    321,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/HeraldBuffEffectNode2.png": [
+    476,
+    68,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/HeraldBuffEffectNode2.png": [
+    343,
+    566,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/damagesword.png": [
+    714,
+    170,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/BowDamage.png": [
+    68,
+    34,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/BowDamage.png": [
+    833,
+    370,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/NecromanticTalismanKeystone.png": [
+    680,
+    1370,
+    68,
+    69
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/steelspan.png": [
+    441,
+    1203,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/Hearty.png": [
+    294,
+    566,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ArmourElementalDamageDeflect.png": [
+    476,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/EvasionNode.png": [
+    539,
+    517,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ArmourElementalDamageDeflect.png": [
+    539,
+    321,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/PressurePoints.png": [
+    735,
+    762,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/RangedTotemDamage.png": [
+    136,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/RangedTotemDamage.png": [
+    392,
+    811,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/energyshield.png": [
+    816,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/energyshield.png": [
+    539,
+    1105,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ChaosDamagenode.png": [
+    306,
+    34,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ChaosDamagenode.png": [
+    49,
+    419,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/MineAreaOfEffectNode.png": [
+    136,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MineAreaOfEffectNode.png": [
+    980,
+    664,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/strongarm.png": [
+    539,
+    1203,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/legstrength.png": [
+    204,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/legstrength.png": [
+    245,
+    1154,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/bodysoul.png": [
+    637,
+    1056,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/SpellMultiplyer2.png": [
+    374,
+    136,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterNode.png": [
+    748,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterNode.png": [
+    0,
+    1056,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/Warrior.png": [
+    294,
+    1007,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ElementalDamagenode.png": [
+    98,
+    517,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ElementalDamagenode.png": [
+    918,
+    34,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/AuraNotable.png": [
+    578,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/AuraNotable.png": [
+    735,
+    321,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/IncreasedProjectileSpeedNode.png": [
+    646,
+    68,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/IncreasedProjectileSpeedNode.png": [
+    735,
+    566,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/CursemitigationclusterNode.png": [
+    588,
+    419,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.png": [
+    408,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ArmourAndEvasionNode.png": [
+    392,
+    321,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/evade.png": [
+    850,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/evade.png": [
+    588,
+    1105,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/Ascendants/SkillPoint.png": [
+    544,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/Gemling/GemlingNode.png": [
+    49,
+    566,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/vaalpact.png": [
+    136,
+    1439,
+    68,
+    69
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/flameborn.png": [
+    931,
+    1105,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/Blood2.png": [
+    343,
+    370,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MinionChaosResistanceNode.png": [
+    98,
+    713,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/stormborn.png": [
+    490,
+    1203,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ArchonofUndeathNode.png": [
+    306,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ArchonofUndeathNoteble.png": [
+    245,
+    321,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/FireSpellsBecomeChaosSpellsKeystone.png": [
+    544,
+    1301,
+    68,
+    69
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/frostborn.png": [
+    98,
+    1154,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/KeystoneIronReflexes.png": [
+    272,
+    1370,
+    68,
+    69
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ColdDamagenode.png": [
+    245,
+    419,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/lightningint.png": [
+    340,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/lightningint.png": [
+    441,
+    1154,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/IncreasedManaCostNotable.png": [
+    588,
+    566,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/plusintelligence.png": [
+    782,
+    204,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/plusdexterity.png": [
+    748,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/SpellSuppresionNode.png": [
+    931,
+    860,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/SpellSuppresionNode.png": [
+    408,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/newnewattackspeed.png": [
+    882,
+    1154,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ColdLightningNode.png": [
+    476,
+    34,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.png": [
+    408,
+    68,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/ExplosiveGrenade.png": [
+    0,
+    272,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/spellcritical.png": [
+    0,
+    238,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/Annihilation.png": [
+    98,
+    321,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/knockback.png": [
+    196,
+    1154,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/knockback.png": [
+    170,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/Ascendants/SkillPoint.png": [
+    637,
+    321,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ChainingProjectiles.png": [
+    931,
+    370,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/IncreasedMaximumLifeNotable.png": [
+    637,
+    566,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/Meleerange.png": [
+    931,
+    664,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/increasedrunspeeddex.png": [
+    147,
+    1154,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/increasedrunspeeddex.png": [
+    136,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/spellcritical.png": [
+    392,
+    1203,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/CorpseDamage.png": [
+    578,
+    34,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/CorpseDamage.png": [
+    441,
+    419,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/deepwisdom.png": [
+    343,
+    1105,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ColdFireNode.png": [
+    442,
+    34,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/GreenAttackSmallPassive.png": [
+    196,
+    566,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/NodeDualWieldingDamage.png": [
+    544,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/NodeDualWieldingDamage.png": [
+    686,
+    713,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/Remnant.png": [
+    204,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/RemnantNotable.png": [
+    490,
+    811,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/EvasionAndBlindNotable.png": [
+    490,
+    517,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/EvasionNode.png": [
+    136,
+    68,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/CurseEffectNode.png": [
+    539,
+    419,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/CurseEffectNode.png": [
+    612,
+    34,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/trapsmax.png": [
+    204,
+    238,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/trapsmax.png": [
+    784,
+    1203,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/tempint.png": [
+    102,
+    238,
+    34,
+    34
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/KeystoneWhispersOfDoom.png": [
+    544,
+    1370,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/mana.png": [
+    442,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/finesse.png": [
+    686,
+    1105,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/SorceressInvocationSpellsKeystone.png": [
+    884,
+    1370,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/Harrier.png": [
+    442,
+    68,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/Harrier.png": [
+    245,
+    566,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.png": [
+    170,
+    68,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MineManaReservationNotable.png": [
+    0,
+    713,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/Hunter.png": [
+    441,
+    566,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/MinionElementalResistancesNode.png": [
+    170,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MinionElementalResistancesNode.png": [
+    147,
+    713,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/GlancingBlows.png": [
+    680,
+    1301,
+    68,
+    69
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/coldresist.png": [
+    931,
+    1056,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/lightningstr.png": [
+    490,
+    1154,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/fireresist.png": [
+    882,
+    1105,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/executioner.png": [
+    884,
+    170,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/flaskdex.png": [
+    34,
+    204,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/FlaskNotableCritStrikeRecharge.png": [
+    686,
+    517,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/flaskdex.png": [
+    980,
+    1105,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/criticalstrikechance2.png": [
+    476,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/CriticalStrikesNotable.png": [
+    490,
+    419,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/Storm Weaver.png": [
+    980,
+    860,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/AspectOfTheLynx.png": [
+    686,
+    321,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/FlaskNotableFlasksLastLonger.png": [
+    735,
+    517,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/executioner.png": [
+    637,
+    1105,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/eagleeye.png": [
+    441,
+    1105,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/AzmeriPrimalOwlNotable.png": [
+    833,
+    321,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/chargedex.png": [
+    238,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/chargedex.png": [
+    735,
+    1056,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/plusintelligence.png": [
+    49,
+    1203,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/EvasionandEnergyShieldNode.png": [
+    588,
+    517,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/HiredKiller2.png": [
+    510,
+    68,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/HiredKiller2.png": [
+    392,
+    566,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/AzmeriPrimalOwl.png": [
+    646,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ClawsOfTheMagpie.png": [
+    196,
+    419,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/SpellSupressionNotable1.png": [
+    442,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ProjectilesNotable.png": [
+    196,
+    811,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/CharmNode1.png": [
+    340,
+    34,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/CharmNotable1.png": [
+    147,
+    419,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/CompanionsNotable1.png": [
+    392,
+    419,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/KeystoneEldritchBattery.png": [
+    136,
+    1370,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/BucklerNode1.png": [
+    102,
+    34,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/BucklersNotable1.png": [
+    882,
+    370,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ElementalDamagewithAttacks2.png": [
+    952,
+    34,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ElementalDamagewithAttacks2.png": [
+    147,
+    517,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/OasisKeystone2.png": [
+    748,
+    1370,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ManaLeechThemedNode.png": [
+    986,
+    68,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ManaLeechThemedNode.png": [
+    343,
+    664,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/CrimsonAssaultKeystone.png": [
+    68,
+    1301,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/Poison.png": [
+    986,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/Poison.png": [
+    686,
+    762,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/KeystoneConduit.png": [
+    68,
+    1370,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/attackspeedbow.png": [
+    918,
+    136,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/MonkEnergyShieldChakra.png": [
+    340,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MonkEnergyShieldChakra.png": [
+    392,
+    713,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/attackspeedbow.png": [
+    441,
+    1056,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/Trap.png": [
+    833,
+    958,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/AzmeriSacredFox.png": [
+    714,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/AzmeriSacredFoxNotable.png": [
+    931,
+    321,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/AzmeriVividWolf.png": [
+    850,
+    0,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/AzmeriPrimalSnake.png": [
+    680,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/AzmeriPrimalSnakeNotable.png": [
+    882,
+    321,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/MonkElementalChakra.png": [
+    306,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MonkElementalChakra.png": [
+    343,
+    713,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/AzmeriWildBear.png": [
+    884,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/AzmeriWildBearNotable.png": [
+    147,
+    370,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/AzmeriVividWolfNotable.png": [
+    98,
+    370,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/ResonanceKeystone.png": [
+    816,
+    1370,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/IncreasedChaosDamage.png": [
+    578,
+    68,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/MonkManaChakra.png": [
+    408,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MonkManaChakra.png": [
+    490,
+    713,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/AzmeriWildOx.png": [
+    952,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/AzmeriWildOxNotable.png": [
+    245,
+    370,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/KeystoneChaosInoculation.png": [
+    0,
+    1370,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/EnergyShieldRechargeDeflect.png": [
+    68,
+    68,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ChannellingAttacksNode.png": [
+    136,
+    34,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ChannellingAttacksNotable2.png": [
+    980,
+    370,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/HollowPalmTechniqueKeystone.png": [
+    816,
+    1301,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/AzmeriSacredRabbit.png": [
+    748,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/AzmeriSacredRabbitNotable.png": [
+    980,
+    321,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/EnergyShieldRechargeDeflect.png": [
+    392,
+    517,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/EnergyShieldRechargeDeflectNode.png": [
+    102,
+    68,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/MonkStunChakra.png": [
+    476,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MonkStunChakra.png": [
+    588,
+    713,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/AzmeriVividCatNotable.png": [
+    0,
+    370,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/AzmeriVividCat.png": [
+    782,
+    0,
+    34,
+    34
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/HeartstopperKeystone.png": [
+    748,
+    1301,
+    68,
+    69
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/EternalYouth.png": [
+    476,
+    1301,
+    68,
+    69
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MarkNode.png": [
+    392,
+    664,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/MarkNode.png": [
+    0,
+    102,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/MovementSpeedandEvasion.png": [
+    510,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MovementSpeedandEvasion.png": [
+    637,
+    713,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/auraareaofeffect.png": [
+    952,
+    136,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/AzmeriPrimalMonkey.png": [
+    612,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/EnergyShieldRechargeDeflectNode.png": [
+    441,
+    517,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/plusdexterity.png": [
+    0,
+    1203,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/AzmeriPrimalMonkeyNotable.png": [
+    784,
+    321,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/SpearsNode1.png": [
+    340,
+    136,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/SpearsNotable1.png": [
+    882,
+    860,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/DancewithDeathKeystone.png": [
+    136,
+    1301,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/AzmeriWildBoar.png": [
+    918,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/AzmeriWildBoarNotable.png": [
+    196,
+    370,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/trapdamage.png": [
+    170,
+    238,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/trapdamage.png": [
+    735,
+    1203,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/ChaosDamage2.png": [
+    272,
+    34,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/CursemitigationclusterNotable.png": [
+    637,
+    419,
+    49,
+    49
+  ],
+  "keystoneInactive:Art/2DArt/SkillIcons/passives/MultipleBeastCompanionsKeystone.png": [
+    612,
+    1370,
+    68,
+    69
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/AzmeriVividStag.png": [
+    816,
+    0,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/AzmeriVividStagNotable.png": [
+    49,
+    370,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/IncreasedChaosDamage.png": [
+    539,
+    566,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/ashfrostandstorm.png": [
+    343,
+    1056,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/criticaldaggerint.png": [
+    408,
+    170,
+    34,
+    34
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/MonkStrengthChakra.png": [
+    442,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MonkStrengthChakra.png": [
+    539,
+    713,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/damagestaff.png": [
+    680,
+    170,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/damagestaff.png": [
+    245,
+    1105,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/MonkAccuracyChakra.png": [
+    272,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MonkAccuracyChakra.png": [
+    294,
+    713,
+    49,
+    49
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/criticaldaggerint.png": [
+    980,
+    1056,
+    49,
+    49
+  ],
+  "normalInactive:Art/2DArt/SkillIcons/passives/MonkHealthChakra.png": [
+    374,
+    102,
+    34,
+    34
+  ],
+  "notableInactive:Art/2DArt/SkillIcons/passives/MonkHealthChakra.png": [
+    441,
+    713,
+    49,
+    49
+  ]
+}
