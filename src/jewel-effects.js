@@ -76,5 +76,20 @@ function delta(effect,base){
  unresolved.push(...effect.notes);return {values,unresolved};
 }
 function roll(text,which){return text.replace(/\((-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)\)/g,(_,lo,hi)=>which==='min'?lo:hi)}
-return {parse,evaluate,delta,roll};
+// Build-wide ledger: preserve evidence buckets, never merge overlapping jewel effects.
+function summarizeBuild(nodes){
+ const totals=new Map(),unresolved=[],coverage={nodes:nodes.length,known:0,overlap:0};
+ function put(key,bucket,value){if(!totals.has(key))totals.set(key,Object.create(null));const row=totals.get(key);row[bucket]=(row[bucket]||0)+value}
+ for(const n of nodes){
+  const lines=Array.isArray(n.lines)?n.lines:[],bucket=n.bucket;
+  if(lines.length)coverage.known++;
+  else unresolved.push({id:n.id,name:n.name,bucket,text:'Unknown original modifiers'});
+  for(const line of lines){const v=additive(line);if(v)put(v.key,bucket,v.value);else unresolved.push({id:n.id,name:n.name,bucket,text:line})}
+  const effects=(n.effects||[]).filter(e=>e.affected||e.notes.length||e.added.length||e.changes.length);
+  if(effects.length>1){coverage.overlap++;unresolved.push({id:n.id,name:n.name,bucket,text:'Overlapping jewel effects — excluded from jewel totals'});continue}
+  if(effects.length===1){const d=delta(effects[0],lines);for(const [key,value] of d.values)put(key,'jewel:'+bucket,value);for(const text of d.unresolved)unresolved.push({id:n.id,name:n.name,bucket:'jewel:'+bucket,text})}
+ }
+ return {totals,unresolved,coverage};
+}
+return {parse,evaluate,delta,roll,summarizeBuild};
 });
