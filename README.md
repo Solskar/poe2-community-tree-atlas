@@ -53,6 +53,10 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). Use the Atlas to match nodes, classify 
 
 Both published JSON snapshots are initial baseline exports; use the in-app export buttons for a current reviewed workspace. The initial PoB fragment contains 1,195 documented markers and 1,203 projected historical edges, but zero explicitly confirmed edges. IDs are local to the Atlas, not official game IDs. No observed tooltip statistics were entered in this initial fragment.
 
+## Post-launch validation experiment
+
+Inspired by community feedback from rajtik, the project also aims to compare a frozen pre-release reconstruction with the actual 1.0 tree after launch. See [the validation plan](docs/LAUNCH_VALIDATION.md). Historical hash candidates are exposed separately from synthetic preview IDs; hash survival alone is not evidence of mapping accuracy.
+
 ## Inspect or rebuild the application
 
 `index.html` is the generated, standalone distribution. The readable application logic is in `src/app.js`; markup and CSS are in `src/template.html`; the input data and third-party visuals are separate under `data/` and `assets/`.

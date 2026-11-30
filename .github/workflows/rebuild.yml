@@ -28,6 +28,7 @@ jobs:
       - name: Check JavaScript and rebuild
         run: |
           node --check src/app.js
+          python3 -m unittest discover -s scripts -p 'test_*.py'
           python3 scripts/build.py
           git ls-files -z | LC_ALL=C sort -z | xargs -0 sha256sum | grep -v '  SHA256SUMS.txt$' > SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
