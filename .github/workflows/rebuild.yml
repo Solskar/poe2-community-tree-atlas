@@ -29,6 +29,8 @@ jobs:
         run: |
           node --check src/app.js
           node --check src/planner.js
+          node --check src/jewel-effects.js
+          node --test scripts/test_jewel_effects.cjs
           python3 -m unittest discover -s scripts -p 'test_*.py'
           python3 scripts/build.py
           git ls-files -z | LC_ALL=C sort -z | xargs -0 sha256sum | grep -v '  SHA256SUMS.txt$' > SHA256SUMS.txt

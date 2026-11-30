@@ -20,6 +20,7 @@ for var, path, mime in [("IMG", "assets/beta-tree.png", "image/png"), ("ATLAS", 
 parts.append("const INITIAL_MATCHES=" + literal(json.loads(read("data/initial-matches.json"))) + ";\n")
 parts.append("const HIST_ASC=" + literal(json.loads(read("data/historical-ascendancies.json"))) + ";\n")
 parts.append(read("src/app.js"))
+parts.append(read("src/jewel-effects.js"))
 parts.append(read("src/planner.js"))
 script = "".join(parts)
 assert "</script" not in script.lower(), "Unexpected closing script tag"
