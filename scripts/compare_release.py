@@ -137,8 +137,10 @@ def main():
     reg = None
     if a.registration:
         reg = {hash_id(k): v for k, v in load(a.registration).items()}
-        if set(reg) != set(official(new)[0]):
-            p.error("Registration must cover every release node")
+        release_nodes = official(new)[0]
+        spatial_nodes = {k for k, n in release_nodes.items() if "x" in n and "y" in n}
+        if set(reg) != (spatial_nodes or set(release_nodes)):
+            p.error("Registration must cover every release node with coordinates (or every node if no coordinates supplied)")
         if any(len(v) != 2 or not all(isinstance(x, (int, float)) and math.isfinite(x) for x in v) for v in reg.values()):
             p.error("Invalid registration coordinates")
     result = compare(load(a.atlas), old, new, reg, a.tolerance)
