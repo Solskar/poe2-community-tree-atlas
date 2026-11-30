@@ -253,12 +253,38 @@ Object.assign(I,{
  contributionPrivacy:['La contribution est publique et sera vérifiée avant intégration. Ne partage aucune donnée privée.','Your submission is public and will be reviewed before merging. Do not share private information.'],
  contributionLocal:['Le téléchargement ne transmet ni ne supprime tes modifications. Les chiffres indiquent les enregistrements exportables depuis la base initiale, y compris les imports acceptés.','Downloading does not submit or clear your changes. Counts show exportable records relative to the initial baseline, including accepted imports.']
 });
+Object.assign(I,{
+ directTerms:['Je confirme que je peux partager ces observations originales sous CC0, sans données privées.','I confirm I may share my original observations under CC0, with no private information.'],
+ directSend:['Envoyer directement','Send contribution directly'],
+ directFallback:['Autre méthode : télécharger le JSON et utiliser GitHub.','Alternative: download the JSON and use GitHub.']
+});
+let directBusy=false;
+function refreshDirect(){
+ const p=packet(false);
+ const count=p.matches.length+p.newNodes.length+p.edges.length+p.nodeDetails.length;
+ $('directContribution').hidden=!CONTRIBUTION_ENDPOINT || location.origin!=='https://solskar.github.io';
+ $('directSend').disabled=directBusy||!count||!$('directTerms').checked;
+}
+$('directTerms').onchange=refreshDirect;
+$('directSend').onclick=async()=>{
+ if(directBusy||!$('directTerms').checked||$('directContribution').hidden)return;
+ directBusy=true;refreshDirect();
+ $('directResult').textContent=t('Envoi en cours…','Sending…');
+ try{
+  const response=await fetch(CONTRIBUTION_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({terms:'CC0-original-observations-v1',packet:packet(false)}),credentials:'omit',signal:AbortSignal.timeout(20000)});
+  const result=await response.json();
+  if(!response.ok||result.ok!==true||typeof result.id!=='string')throw Error('Rejected');
+  $('directResult').textContent=t('Contribution reçue ! Référence : ','Contribution received! Reference: ')+result.id.slice(0,12);
+  $('directTerms').checked=false;
+ }catch{$('directResult').textContent=t('Envoi non confirmé. Réessaie ou télécharge le JSON.','Submission not confirmed. Retry or download the JSON.');}
+ finally{directBusy=false;refreshDirect();}
+};
 function refreshContributionCounts(){
  const p=packet(false), counts=[[p.matches.length,t('Rapprochements modifiés','Changed matches')],[p.newNodes.length,t('Nouveaux candidats','New candidates')],[p.edges.length,t('Observations de liens','Edge observations')],[p.nodeDetails.length,t('Fiches de passifs','Node details')]];
  const total=counts.reduce((sum,c)=>sum+c[0],0);
  $('submitContribution').textContent=tr('submitContribution')+' ('+total+')';
  $('contributionCounts').replaceChildren(...counts.map(([n,label])=>{const item=document.createElement('span');item.className='metric';const b=document.createElement('b');b.textContent=n.toLocaleString(lang);item.append(b,document.createTextNode(label));return item}));
- $('exportDelta').disabled=total===0;
+ $('exportDelta').disabled=total===0;refreshDirect();
 }
 const contributionRenderAll=renderAll;
 renderAll=function(){contributionRenderAll();refreshContributionCounts()};
