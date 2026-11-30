@@ -10,7 +10,7 @@ You do not need programming experience. Work on a small region you know well; a 
 4. **Review:** check unresolved matches; confirm or reject only when you can distinguish the nodes clearly.
 5. **Connections:** click adjacent preview nodes, choose confirmed/probable/uncertain/absent and save. Chain mode helps map consecutive edges. Never skip intermediate allocatable nodes or infer a link solely from proximity. A historical projection is not a verified preview connection.
 6. **Inspector:** edit the preview node's name, type, stats and evidence when a legible tooltip becomes available. Transcribe the exact text. Provide a public source URL and timestamp where possible; source claims are not independently validated by the software.
-7. **Export my contribution:** save the JSON and attach it to a new GitHub contribution issue. Do not send an entire backup unless requested. Save a full backup locally before clearing browser data or switching browsers.
+7. **Submit my contribution:** click the prominent button in the Atlas, check the exportable record counts, download the JSON and open the linked [GitHub form](https://github.com/Solskar/poe2-community-tree-atlas/issues/new?template=contribution.yml). Drag the file into the JSON contribution field (or paste the JSON in a fenced code block if attachment fails), confirm the terms and submit the issue. A free GitHub account is required. Do not send an entire backup unless requested. Save a full backup locally before clearing browser data or switching browsers.
 
 ## Evidence conventions
 

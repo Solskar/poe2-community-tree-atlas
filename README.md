@@ -32,7 +32,7 @@ A visual match does not establish that the node's name, modifiers, numerical val
 
 ## Contribute
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). Use the Atlas to match nodes, classify new ones, edit observed tooltip text, map connections, or review uncertain matches. Export **My contribution** as JSON and submit it in a [contribution issue](https://github.com/Solskar/poe2-community-tree-atlas/issues/new?template=contribution.md) once the repository is public. Do not include private information. Contributions are reviewed before they enter the maintained dataset; conflicting proposals do not overwrite existing observations automatically.
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Use the Atlas to match nodes, classify new ones, edit observed tooltip text, map connections, or review uncertain matches. Click **Submit my contribution** in the Atlas, download your JSON, then open the [contribution form](https://github.com/Solskar/poe2-community-tree-atlas/issues/new?template=contribution.yml), attach the file, confirm the terms and submit. A free GitHub account is required; no coding is needed. Do not include private information. Contributions are reviewed before they enter the maintained dataset; conflicting proposals do not overwrite existing observations automatically.
 
 ## For developers
 

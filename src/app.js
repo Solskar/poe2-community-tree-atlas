@@ -241,6 +241,30 @@ function buildPobPreview() {
 I.exportPob=['Export PoB · aperçu','PoB export · preview'];
 $('exportPob').onclick=()=>{try{const data=buildPobPreview();const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='PoE2_PoB_preview_fragment.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);status(t('Fragment PoB exporté (non importable directement). ','PoB fragment exported (not directly loadable). ')+data.summary.fragmentNodes+' nodes · '+data.summary.confirmedEdges+' edges')}catch(e){status(e.message)}};
 
+
+// Guided contribution submission: the counts describe the actual exported packet.
+Object.assign(I,{
+ submitContribution:['Envoyer ma contribution','Submit my contribution'],
+ contributionIntro:['Même quelques observations sont utiles ! Voici comment les transmettre.','Even a few observations help! Here is how to submit them.'],
+ contributionStep1:['Télécharge ton fichier JSON de contribution.','Download your contribution JSON file.'],
+ contributionStep2:['Ouvre le formulaire GitHub (un compte gratuit suffit, aucun code requis).','Open the GitHub form (a free account is required; no coding needed).'],
+ contributionForm:['Ouvrir le formulaire GitHub ↗','Open GitHub contribution form ↗'],
+ contributionStep3:['Glisse le fichier JSON dans le champ prévu, confirme les conditions et clique sur Submit new issue.','Drag the JSON file into the upload field, confirm the terms and click Submit new issue.'],
+ contributionPrivacy:['La contribution est publique et sera vérifiée avant intégration. Ne partage aucune donnée privée.','Your submission is public and will be reviewed before merging. Do not share private information.'],
+ contributionLocal:['Le téléchargement ne transmet ni ne supprime tes modifications. Les chiffres indiquent les enregistrements exportables depuis la base initiale, y compris les imports acceptés.','Downloading does not submit or clear your changes. Counts show exportable records relative to the initial baseline, including accepted imports.']
+});
+function refreshContributionCounts(){
+ const p=packet(false), counts=[[p.matches.length,t('Rapprochements modifiés','Changed matches')],[p.newNodes.length,t('Nouveaux candidats','New candidates')],[p.edges.length,t('Observations de liens','Edge observations')],[p.nodeDetails.length,t('Fiches de passifs','Node details')]];
+ const total=counts.reduce((sum,c)=>sum+c[0],0);
+ $('submitContribution').textContent=tr('submitContribution')+' ('+total+')';
+ $('contributionCounts').replaceChildren(...counts.map(([n,label])=>{const item=document.createElement('span');item.className='metric';const b=document.createElement('b');b.textContent=n.toLocaleString(lang);item.append(b,document.createTextNode(label));return item}));
+ $('exportDelta').disabled=total===0;
+}
+const contributionRenderAll=renderAll;
+renderAll=function(){contributionRenderAll();refreshContributionCounts()};
+$('submitContribution').onclick=()=>{refreshContributionCounts();$('contributionDialog').showModal()};
+$('closeContribution').onclick=()=>$('contributionDialog').close();
+
 entries=clone(INITIAL_MATCHES);for(let e of entries){if(e.beta)ensurePoint(e.beta)}try{let prev=JSON.parse(localStorage.getItem(STORE)||localStorage.getItem('poe2_community_atlas_v6_20261130')||localStorage.getItem(OLD_STORE)||'null');if(prev){entries=prev.entries;manual=prev.manual||{};newNodes=prev.newNodes||[];conflicts=prev.conflicts||[];edgeRecords=prev.edgeRecords||[];nodeDetails=prev.nodeDetails||{};decisions=prev.decisions||[];for(let e of edgeRecords){ensurePoint(e.a);ensurePoint(e.b)}$('author').value=prev.author||'';lang=prev.lang||'en'}}catch{}
 image.onload=requestDraw;atlas.onload=requestDraw;image.src=IMG;atlas.src=ATLAS;window.addEventListener('resize',requestDraw);setLanguage(lang);status(t('Sélectionne un mode pour contribuer.','Select a mode to contribute.'));
 
