@@ -12,7 +12,14 @@ def normalize(raw):
         raise ValueError("Expected GGG/toolkit data.json with keyed nodes")
     nodes = []
     edges = set()
+    root_links = set()
+    self_links = set()
     for key, n in raw["nodes"].items():
+        if key == "root" and "skill" not in n:
+            for side in ("in", "out"):
+                for other in n.get(side, []):
+                    root_links.add(hash_id(other))
+            continue
         h = hash_id(key)
         if hash_id(n["skill"]) != h:
             raise ValueError(f"Node key and skill disagree: {key}")
@@ -28,9 +35,19 @@ def normalize(raw):
         nodes.append(row)
         for side in ("in", "out"):
             for other in n.get(side, []):
-                edges.add(tuple(sorted((int(h), int(hash_id(other))))))
+                if other == "root":
+                    root_links.add(h)
+                    continue
+                target = hash_id(other)
+                if target == h:
+                    self_links.add(h)
+                    continue
+                edges.add(tuple(sorted((int(h), int(target)))))
     result = {"schema": "poe2-normalized-tree-v1", "nodes": nodes, "edges": sorted(edges)}
     official(result)
+    if not root_links.issubset({str(n["skillHash"]) for n in nodes}):
+        raise ValueError("Invalid root link")
+    result["normalizationNotes"] = {"virtualRootLinksExcluded": sorted(root_links), "selfLoopsExcluded": sorted(self_links), "nodesWithoutCoordinates": sum("x" not in n for n in nodes)}
     return result
 
 
