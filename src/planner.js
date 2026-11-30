@@ -23,6 +23,17 @@ radiusEnabled:['Rayon des joyaux','Jewel radius tool','Juwelenradius'],
 radiusHelp:['Active cet outil puis clique sur un socket pour afficher ou retirer son cercle, sans allouer de points.','Enable and click a jewel socket to toggle its circle without allocating points.','Aktivieren und einen Juwelensockel anklicken, ohne Punkte zu vergeben.'],
 radiusPreset:['Taille','Radius','Radius'],radiusSmall:['Petit · 1000','Small · 1000','Klein · 1000'],radiusMedium:['Moyen · 1150','Medium · 1150','Mittel · 1150'],radiusLarge:['Grand · 1300','Large · 1300','Groß · 1300'],radiusVeryLarge:['Très grand · 1500','Very large · 1500','Sehr groß · 1500'],radiusCustom:['Personnalisé / anneau','Custom / annulus','Benutzerdefiniert / Ring'],radiusOuter:['Rayon extérieur','Outer radius','Außenradius'],radiusInner:['Rayon intérieur','Inner radius','Innenradius'],radiusIncrease:['Rayon augmenté (%)','Increased radius (%)','Erhöhter Radius (%)'],radiusClear:['Effacer les cercles','Clear circles','Kreise löschen']
 });
+Object.assign(words,{
+uiData:['Données et sauvegardes','Data & backups','Daten und Sicherungen'],
+uiView:['Options d’affichage','View options','Ansichtsoptionen'],
+uiMapping:['Cartographie','Mapping','Kartierung'],
+uiAsc:['Ascendance · référence historique','Ascendancy · historical reference','Aufstieg · historische Referenz'],
+uiQuickSettings:['Réglages','Settings','Einstellungen'],
+uiQuickJewels:['Rayons des joyaux','Jewel radii','Juwelenradien'],
+uiQuickPoints:['Points','Points','Punkte'],
+uiQuickAsc:['Ascendance','Ascendancy','Aufstieg'],
+uiQuickRisk:['Projections','Projections','Projektionen']
+});
 for(const [k,v] of Object.entries(words)){I[k]=v.slice(0,2);DE_UI[k]=v[2]}
 const msg=(fr,en,de)=>lang==='fr'?fr:lang==='de'?de:en;
 let root=null,chosen=new Set(),past=[],ascChosen=new Set(),ascTree=null,ascNodes=[],cache=null;
@@ -187,6 +198,19 @@ const prevDraw=draw;draw=function(side){if(dedicated&&side!==activeSide())return
 const prevTip=showTip;showTip=function(side,h,e){if(mode==='planner'&&side===activeSide()&&ascNodes.length){const p=point(side,e);if(Math.hypot(p.x-1002,p.y-1024)<=93){const nearest=ascLayout().map(n=>({n,d:Math.hypot(n.px-p.x,n.py-p.y)})).sort((a,b)=>a.d-b.d)[0],tip=$('tip');if(nearest&&nearest.d<=Math.max(5,9/views[side].z)){tip.textContent=nearest.n.name+' · 0.5\n'+nearest.n.stats.join('\n');tip.style.display='block';tip.style.left=Math.max(6,Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(6,Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8))+'px'}else tip.style.display='none';return}}prevTip(side,h,e)};
 if(dedicated){
  document.body.classList.add('planner-window');
+ const quick=document.createElement('div');quick.id='plannerQuick';quick.setAttribute('role','region');
+ function quickMetric(label,cls,id){const item=document.createElement('span'),caption=document.createElement('span'),value=document.createElement('strong');caption.dataset.i=label;value.id=id;value.className='quickMetric '+cls;item.append(caption,document.createTextNode(' : '),value);return item}
+ quick.append(quickMetric('uiQuickPoints','','quickPoints'),quickMetric('uiQuickAsc','asc','quickAsc'),quickMetric('uiQuickRisk','risk','quickRisk'));
+ const actions=document.createElement('div');actions.className='quickTools';
+ function jump(label,target){const b=document.createElement('button');b.dataset.i=label;b.onclick=()=>$(target).scrollIntoView({block:'start'});return b}
+ actions.append(jump('uiQuickSettings','plannerPanel'),jump('uiQuickJewels','jewelRadiusPanel'));const toggle=document.createElement('button');toggle.id='quickRadius';toggle.dataset.i='radiusEnabled';toggle.setAttribute('aria-pressed','false');toggle.onclick=()=>{$('radiusEnabled').checked=!$('radiusEnabled').checked;$('radiusEnabled').dispatchEvent(new Event('change'))};actions.append(toggle);const undo=document.createElement('button');undo.id='quickUndo';undo.dataset.i='undo';undo.onclick=()=>$('plannerUndo').click();actions.append(undo);quick.append(actions);document.querySelector('.maps').before(quick);
+ const oldRefresh=refresh;refresh=function(){oldRefresh();$('quickPoints').textContent=$('plannerCount').textContent;$('quickAsc').textContent=$('ascCount').textContent;$('quickRisk').textContent=$('plannerRisk').textContent;$('quickUndo').disabled=$('plannerUndo').disabled};
+ const oldRadiusChange=$('radiusEnabled').onchange;
+ function radiusUI(){const on=$('radiusEnabled').checked;$('radiusControls').hidden=!on;toggle.classList.toggle('active',on);toggle.setAttribute('aria-pressed',String(on))}
+ $('radiusEnabled').onchange=()=>{radiusUI();oldRadiusChange()};radiusUI();
+ function locatePlanner(){const query=$('search').value.trim().toLowerCase();if(!query||!cache)return;const ns=[...cache.nodes.values()];const n=ns.find(n=>n.id.toLowerCase()===query||(activeSide()===0&&n.id.toLowerCase()==='o'+query))||ns.find(n=>n.name?.toLowerCase()===query)||ns.find(n=>n.name?.toLowerCase().includes(query));if(!n){say('Aucun résultat sur cet arbre.','No result on this tree.','Kein Ergebnis in diesem Baum.');return}views[activeSide()]={x:n.x,y:n.y,z:4};lastSide=activeSide();requestDraw();say('','', '')}
+ $('find').onclick=locatePlanner;$('search').onkeydown=e=>{if(e.key==='Enter')locatePlanner()};
+
  document.title='PoE2 · Build Planner';
  const back=document.createElement('button');back.id='plannerBack';back.dataset.i='plannerBack';back.onclick=()=>{const u=new URL(location.href);u.searchParams.delete('view');location.href=u.href};document.querySelector('header .actions').append(back);
  switchMode('planner');showVersion();
