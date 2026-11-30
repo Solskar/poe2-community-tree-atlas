@@ -55,5 +55,26 @@ function evaluate(kind,lines,rules){
  }
  return {changes,added,notes,affected:changes.length>0||added.length>0||scales.length>0||repl.length>0};
 }
-return {parse,evaluate};
+// Deliberately narrow additive ledger, not a character-stat engine.
+const statNames=['Damage','Physical Damage','Cold Damage','Fire Damage','Lightning Damage','Chaos Damage','Elemental Damage','Attack Damage','Spell Damage','Melee Damage','Projectile Damage','Attack Speed','Cast Speed','Movement Speed','maximum Life','maximum Mana','maximum Energy Shield','Armour','Evasion Rating','Accuracy Rating','Area of Effect','Critical Hit Chance','Mana Regeneration Rate','Life Regeneration Rate'];
+function additive(line){
+ let m=line.match(/^(\d+(?:\.\d+)?)% (increased|reduced) (.+)$/i);
+ if(m){const name=statNames.find(x=>x.toLowerCase()===m[3].toLowerCase());if(name)return {key:'% '+name,value:Number(m[1])*(m[2].toLowerCase()==='reduced'?-1:1)}}
+ m=line.match(/^([+-]\d+(?:\.\d+)?) to (Strength|Dexterity|Intelligence|maximum Life|maximum Mana|maximum Energy Shield)$/i);
+ if(m){const name=[...attributes,'maximum Life','maximum Mana','maximum Energy Shield'].find(x=>x.toLowerCase()===m[2].toLowerCase());return {key:name,value:Number(m[1])}}
+ return null;
+}
+function delta(effect,base){
+ const values=new Map(),unresolved=[];
+ const bump=(line,sign)=>{const a=additive(line);if(!a){unresolved.push((sign>0?'+ ':'− ')+line);return}values.set(a.key,(values.get(a.key)||0)+sign*a.value)};
+ for(const line of effect.added)bump(line,1);
+ for(const c of effect.changes){
+  if(c.kind==='replace'){if(!base.length){unresolved.push('Unknown original: '+c.after);continue}const parts=c.after==='No effect'?[]:[c.after];if(!base.every(additive)||!parts.every(additive)){unresolved.push(c.before+' → '+c.after);continue}base.forEach(l=>bump(l,-1));parts.forEach(l=>bump(l,1));continue}
+  if(!additive(c.before)||!additive(c.after)){unresolved.push(c.before+' → '+c.after);continue}
+  bump(c.before,-1);bump(c.after,1);
+ }
+ unresolved.push(...effect.notes);return {values,unresolved};
+}
+function roll(text,which){return text.replace(/\((-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)\)/g,(_,lo,hi)=>which==='min'?lo:hi)}
+return {parse,evaluate,delta,roll};
 });

@@ -20,6 +20,7 @@ for var, path, mime in [("IMG", "assets/beta-tree.png", "image/png"), ("ATLAS", 
 parts.append("const INITIAL_MATCHES=" + literal(json.loads(read("data/initial-matches.json"))) + ";\n")
 parts.append("const HIST_ASC=" + literal(json.loads(read("data/historical-ascendancies.json"))) + ";\n")
 parts.append(read("src/app.js"))
+parts.append("const JEWEL_POOL=" + literal(json.loads(read("data/jewel-affix-pool.json"))) + ";\n")
 parts.append(read("src/jewel-effects.js"))
 parts.append(read("src/planner.js"))
 script = "".join(parts)

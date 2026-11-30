@@ -39,6 +39,16 @@ jewelEffectTitle:['Effets du joyau · simulation','Jewel effects · preview','Ju
 jewelEffectHelp:['Colle les affixes anglais du joyau pour ce socket. Les ajouts, augmentations d’effet et conversions reconnues sont distingués ; les valeurs inconnues et les interactions complexes restent à vérifier.','Paste English jewel modifier lines for this socket. Recognized additions, effect increases and conversions are shown separately; unknown values and complex interactions require review.','Englische Juwelenmodifikatoren für diesen Sockel einfügen. Erkannte Zusätze, Effektsteigerungen und Umwandlungen werden getrennt angezeigt.'],
 jewelEffectTarget:['Socket à configurer','Socket to configure','Sockel auswählen'],jewelEffectExample:['Exemple fictif Time-Lost','Sample Time-Lost (illustrative)','Time-Lost-Beispiel (fiktiv)'],jewelEffectClear:['Effacer les affixes','Clear modifiers','Modifikatoren löschen'],jewelEffectLines:['Affixes du joyau (anglais)','Jewel modifiers (English)','Juwelenmodifikatoren (Englisch)']
 });
+Object.assign(words,{
+uiQuickJewels:['Analyse des joyaux','Jewel analysis','Juwelenanalyse'],
+radiusEnabled:['Activer le rayon des joyaux','Enable jewel radius preview','Juwelenradius aktivieren'],
+poolBase:['Pool Time-Lost historique','Historical Time-Lost pool','Historischer Time-Lost-Pool'],
+poolAll:['Toutes les bases','All bases','Alle Basen'],
+poolCandidate:['Tester un affixe alternatif','Preview one alternative','Alternative testen'],
+poolRoll:['Valeur du roll','Roll value','Wurfwert'],
+poolHelp:['Pool PoB historique : les options sont alternatives, non cumulées. Le filtre indique les bases compatibles d’après les poids positifs exportés, pas les combinaisons garanties en 1.0.','Historical PoB pool: options are alternatives, not cumulative. Base filter uses exported positive weights; combinations and 1.0 availability are not guaranteed.','Historischer PoB-Pool: Alternativen, nicht kumulativ. Basen nach positiven Gewichten; 1.0 nicht bestätigt.'],
+poolCustom:['Autres transformations possibles (une alternative par ligne, non cumulées)','Other possible outcomes (one alternative per line; not summed)','Andere mögliche Ergebnisse (eine Alternative pro Zeile, nicht addiert)']
+});
 for(const [k,v] of Object.entries(words)){I[k]=v.slice(0,2);DE_UI[k]=v[2]}
 const msg=(fr,en,de)=>lang==='fr'?fr:lang==='de'?de:en;
 let root=null,chosen=new Set(),past=[],ascChosen=new Set(),ascTree=null,ascNodes=[],cache=null;
@@ -57,62 +67,99 @@ function radiusValues(){
 }
 function covered(center,n,r){const dx=n.x-center.x,dy=n.y-center.y,d=dx*dx+dy*dy;return n.id!==center.id&&d>=r.innerPx*r.innerPx-1e-8&&d<=r.outerPx*r.outerPx+1e-8}
 function radiusCandidates(center,r){return [...cache.nodes.values()].filter(n=>covered(center,n,r)&&n.kind!=='decorative'&&n.kind!=='class_start')}
-const jewelEffects=new Map();
-function effectConfig(){const select=$('jewelEffectSocket'),prev=select.value,ids=[...radiusCenters].filter(id=>cache?.nodes.get(id)?.kind==='jewel');select.replaceChildren(...ids.map(id=>new Option(id,id)));if(ids.includes(prev))select.value=prev;const id=select.value;const input=$('jewelEffectLines'),value=jewelEffects.get(id)||'';if(input.value!==value)input.value=value;$('jewelEffectControls').hidden=!$('radiusEnabled').checked||!id;const parsed=AtlasJewelEffects.parse(jewelEffects.get(id)||'');$('jewelEffectStatus').textContent=parsed.rules.length+' '+msg('affixes reconnus','recognized modifiers','erkannte Modifikatoren')+(parsed.unsupported.length?' · '+msg('Non simulés : ','Not simulated: ','Nicht simuliert: ')+parsed.unsupported.join(' | '):'')}
-$('jewelEffectSocket').onchange=effectConfig;
+const jewelEffects=new Map(),poolSettings=new Map();
+const poolDefault=()=>({base:'all',candidate:'',roll:'max',custom:''});
+function selectedPool(id){return poolSettings.get(id)||poolDefault()}
+function poolEntries(base){return JEWEL_POOL.entries.filter(e=>base==='all'||e.bases.includes('radius_jewel')||e.bases.includes(base))}
+function syncOptions(select,options,value){const same=select.options.length===options.length&&options.every((o,i)=>select.options[i].value===o[0]&&select.options[i].text===o[1]);if(!same)select.replaceChildren(...options.map(([v,t])=>new Option(t,v)));if(select.value!==value)select.value=value}
+function effectConfig(){
+ const select=$('jewelEffectSocket'),prev=select.value,ids=[...radiusCenters].filter(id=>cache?.nodes.get(id)?.kind==='jewel'),id=ids.includes(prev)?prev:ids[0]||'';
+ syncOptions(select,ids.map(id=>[id,id]),id);
+ const input=$('jewelEffectLines'),value=jewelEffects.get(id)||'';if(input.value!==value)input.value=value;
+ $('jewelEffectControls').hidden=!$('radiusEnabled').checked||!id;
+ const parsed=AtlasJewelEffects.parse(value);$('jewelEffectStatus').textContent=parsed.rules.length+' '+msg('affixes reconnus','recognized modifiers','erkannte Modifikatoren')+(parsed.unsupported.length?' · '+msg('Non simulés : ','Not simulated: ','Nicht simuliert: ')+parsed.unsupported.join(' | '):'');
+ const p=selectedPool(id);$('jewelPoolBase').value=p.base;$('jewelPoolRoll').value=p.roll;const custom=$('jewelCustomPool');if(custom.value!==p.custom)custom.value=p.custom;
+ const options=[['',msg('Aucun scénario alternatif','No alternative scenario','Kein alternatives Szenario')],...poolEntries(p.base).map(e=>[e.id,e.text])];syncOptions($('jewelPoolCandidate'),options,options.some(o=>o[0]===p.candidate)?p.candidate:'');
+}
+$('jewelEffectSocket').onchange=radiusSummary;
 $('jewelEffectLines').oninput=()=>{const id=$('jewelEffectSocket').value;if(id)jewelEffects.set(id,$('jewelEffectLines').value);radiusSummary()};
 $('jewelEffectExample').onclick=()=>{const id=$('jewelEffectSocket').value;if(id){jewelEffects.set(id,'Notable Passive Skills in Radius also grant 5% increased Chaos Damage');radiusSummary()}};
 $('jewelEffectClear').onclick=()=>{jewelEffects.delete($('jewelEffectSocket').value);radiusSummary()};
+for(const [id,field] of [['jewelPoolBase','base'],['jewelPoolCandidate','candidate'],['jewelPoolRoll','roll'],['jewelCustomPool','custom']]){
+ $(id)[field==='custom'?'oninput':'onchange']=()=>{const socket=$('jewelEffectSocket').value;if(!socket)return;const p={...selectedPool(socket),[field]:$(id).value};if(field==='base')p.candidate='';poolSettings.set(socket,p);radiusSummary()}
+}
 function radiusSummary(){
- const out=$('radiusResults'),opened=new Set([...out.querySelectorAll('details[open]')].map(e=>e.dataset.socket));out.replaceChildren();effectConfig();
+ const out=$('radiusResults');out.replaceChildren();effectConfig();
  if(!$('radiusEnabled').checked||!cache)return;
  const r=radiusValues(),L=msg;
  const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
  const table=(headers,rows)=>{const wrap=el('div',undefined,'radiusTableWrap'),t=el('table',undefined,'radiusTable'),head=el('thead'),hr=el('tr');headers.forEach(h=>hr.append(el('th',h)));head.append(hr);t.append(head);const body=el('tbody');for(const row of rows){const tr=el('tr');for(const value of row){const td=el('td');if(value instanceof Node)td.append(value);else td.textContent=value;tr.append(td)}body.append(tr)}t.append(body);wrap.append(t);return wrap};
  if(!r){out.textContent=L('Rayons invalides : 0 ≤ intérieur < extérieur.','Invalid radii: 0 ≤ inner < outer.','Ungültige Radien: 0 ≤ innen < außen.');return}
- out.append(el('p',activeSide()===0?L('Géométrie et valeurs historiques 0.5.','Historical 0.5 geometry and values.','Historische Geometrie und Werte 0.5.'):L('Aperçu 1.0 : couverture approximative. Les valeurs historiques sont des hypothèses, pas des valeurs confirmées.','1.0 preview: approximate coverage. Historical values are projections, not confirmed values.','1.0-Vorschau: ungefähre Abdeckung. Historische Werte sind nicht bestätigt.'),'muted'));
- const kinds=['small','attribute','notable','keystone','jewel','other'];
- const labels=[L('Petits','Small','Klein'),L('Attributs','Attributes','Attribute'),L('Notables','Notables','Bedeutend'),L('Keystones','Keystones','Schlüssel'),L('Joyaux','Sockets','Sockel'),L('Autres / inconnus','Other / unknown','Andere / unbekannt')];
- const kind=n=>kinds.slice(0,-1).includes(n.kind)?n.kind:'other';
+ out.append(el('p',activeSide()===0?L('Géométrie et valeurs historiques 0.5.','Historical 0.5 geometry and values.','Historische Geometrie und Werte 0.5.'):L('Aperçu 1.0 : couverture approximative, valeurs historiques non confirmées.','1.0 preview: approximate coverage, unconfirmed historical values.','1.0-Vorschau: ungefähre Abdeckung, historische Werte nicht bestätigt.'),'muted'));
+ const kinds=['small','attribute','notable','keystone','jewel','other'],labels=[L('Petits','Small','Klein'),L('Attributs','Attributes','Attribute'),L('Notables','Notables','Notables'),L('Keystones','Keystones','Keystones'),L('Joyaux','Sockets','Sockel'),L('Autres / inconnus','Other / unknown','Andere / unbekannt')];
+ const kind=n=>{if(n.kind==='small'){const old=activeSide()===0?n:(n.oldId&&OLD[n.oldId.slice(1)]);if(old&&/^(attribute|strength|dexterity|intelligence)$/i.test(old.name||'')&&old.stats?.length===1&&/^\+\d+ to (?:any )?(?:Attribute|Strength|Dexterity|Intelligence)$/i.test(clean(old.stats[0])))return 'attribute'}return kinds.slice(0,-1).includes(n.kind)?n.kind:'other'};
  const category=n=>labels[kinds.indexOf(kind(n))];
  const sourceLabels={historical:'0.5',observed:L('Tooltip rapporté 1.0','Reported 1.0 tooltip','Gemeldeter 1.0-Tooltip'),reported:L('Source officielle rapportée','Reported official source','Gemeldete offizielle Quelle'),estimated:L('Estimation','Estimate','Schätzung'),projected:L('Projection 0.5','0.5 projection','0.5-Projektion')};
  function stats(n){
   const groups=activeSide()===0?[['historical',n.stats]]:[['observed',n.observedStats],['reported',n.reportedOfficialStats],['estimated',n.estimatedStats],['projected',n.projectedHistoricalStats]];
-  // Display only the strongest available evidence for each node; do not combine alternative stat sets.
   for(const [source,lines] of groups)if(Array.isArray(lines)&&lines.some(x=>typeof x==='string'&&x.trim()))return {source,lines:[...new Set(lines.filter(x=>typeof x==='string'&&x.trim()).map(clean))]};
   return {source:null,lines:[]};
  }
- const evaluate=(n,lines,id)=>AtlasJewelEffects.evaluate(kind(n),lines,AtlasJewelEffects.parse(jewelEffects.get(id)||'').rules);
- const records=[...radiusCenters].map((id,i)=>({id,i,center:cache.nodes.get(id)})).filter(x=>x.center?.kind==='jewel').map(x=>({...x,ns:radiusCandidates(x.center,r)}));
- if(!records.length){out.append(el('p',L('Clique sur un socket pour comparer sa couverture.','Click a socket to compare coverage.','Sockel anklicken, um die Abdeckung zu vergleichen.')));return}
+ const records=[...radiusCenters].map((id,i)=>({id,i,center:cache.nodes.get(id)})).filter(x=>x.center?.kind==='jewel').map(x=>({...x,ns:radiusCandidates(x.center,r),parsed:AtlasJewelEffects.parse(jewelEffects.get(x.id)||'')}));
+ if(!records.length){out.append(el('p',L('Clique sur un socket pour analyser sa couverture.','Click a socket to analyze its coverage.','Sockel anklicken, um die Abdeckung zu analysieren.')));return}
  const socketLabel=x=>{const e=el('span',x.id,'radiusSocket');e.style.borderLeftColor=radiusColors[x.i%radiusColors.length];return e};
- out.append(table([L('Socket','Socket','Sockel'),L('Total','Total','Gesamt'),...labels,L('Alloués','Allocated','Gewählt'),L('Notables affectés','Affected notables','Betroffene Notables'),L('Notables alloués affectés','Affected allocated notables','Gewählte betroffene Notables'),L('Socket alloué','Socket allocated','Sockel gewählt')],records.map(x=>{const affected=x.ns.filter(n=>kind(n)==='notable'&&evaluate(n,stats(n).lines,x.id).affected);return [socketLabel(x),x.ns.length,...kinds.map(k=>x.ns.filter(n=>kind(n)===k).length),x.ns.filter(n=>chosen.has(n.id)).length,affected.length,affected.filter(n=>chosen.has(n.id)).length,chosen.has(x.id)?'✓':'—']})));
- for(const x of records){
-  const section=el('details',undefined,'radiusSocketDetails');section.dataset.socket=x.id;section.open=opened.has(x.id)||records.length===1;
-  section.append(el('summary',x.id+' · '+x.ns.length+' '+L('passifs couverts','covered passives','abgedeckte Knoten')));
-  const rows=x.ns.map(n=>{const st=stats(n);return {n,...st,effect:evaluate(n,st.lines,x.id)}}).sort((a,b)=>kinds.indexOf(kind(a.n))-kinds.indexOf(kind(b.n))||(a.n.name||a.n.id).localeCompare(b.n.name||b.n.id));
-  const identified=rows.filter(q=>q.lines.length).length;
-  section.append(el('p',identified+' / '+rows.length+' '+L('passifs avec des bonus renseignés','passives with available modifiers','Knoten mit bekannten Modifikatoren'),'muted'));
-  section.append(el('h3',L('Bonus identifiés','Identified modifiers','Bekannte Modifikatoren')));
-  const groups=new Map();
-  for(const q of rows)for(const line of q.lines){const k=JSON.stringify([q.source,line]);if(!groups.has(k))groups.set(k,{source:q.source,line,ids:new Set(),allocated:new Set()});const g=groups.get(k);g.ids.add(q.n.id);if(chosen.has(q.n.id))g.allocated.add(q.n.id)}
-  section.append(el('p',L('Occurrences par texte et provenance. Ces bonus appartiennent aux passifs : ils ne sont pas automatiquement accordés par le joyau.','Occurrences by exact text and provenance. These are passive modifiers, not automatic jewel bonuses.','Vorkommen nach Text und Quelle. Dies sind passive Modifikatoren, keine automatischen Juwelenboni.'),'muted'));
-  if(groups.size)section.append(table([L('Bonus','Modifier','Modifikator'),L('Source','Source','Quelle'),L('Passifs','Passives','Knoten'),L('Alloués','Allocated','Gewählt')],[...groups.values()].sort((a,b)=>b.ids.size-a.ids.size||a.line.localeCompare(b.line)).map(g=>[g.line,sourceLabels[g.source],g.ids.size,g.allocated.size])));
-  else section.append(el('p',L('Aucun bonus renseigné.','No modifiers available.','Keine Modifikatoren vorhanden.')));
-  const affectedNotables=rows.filter(q=>kind(q.n)==='notable'&&q.effect.affected);
-  section.append(el('h3',L('Notables affectés par le joyau','Notables affected by the jewel','Vom Juwel betroffene Notables')));
-  function effectCell(q){const e=el('div');for(const line of q.effect.added)e.append(el('div','+ '+line,'radiusEffect'));for(const c of q.effect.changes)e.append(el('div',c.before+' → '+c.after,c.kind==='conversion'||c.kind==='replace'?'radiusConversion':'radiusEffect'));for(const note of q.effect.notes)e.append(el('div',note,'radiusEvidence'));if(!e.childNodes.length)e.textContent='—';return e}
-  if(affectedNotables.length)section.append(table([L('Notable','Notable','Notable'),L('Alloué','Allocated','Gewählt'),L('Bonus du joyau / conversion','Jewel bonus / conversion','Juwelenbonus / Umwandlung'),L('Source du passif','Passive source','Knotenquelle')],affectedNotables.map(q=>[q.n.name||q.n.id,chosen.has(q.n.id)?'✓':'—',effectCell(q),sourceLabels[q.source]||'—'])));
-  else section.append(el('p',L('Aucun effet notable reconnu pour ce joyau.','No recognized notable effect for this jewel.','Kein erkannter Effekt auf Notables.')));
-  section.append(el('p',L('Effets potentiels seulement : le socket et le passif doivent être alloués. Aucun calcul de DPS ou cumul entre joyaux.','Potential effects only: socket and passive must be allocated. No DPS calculation or stacking across jewels.','Nur potenzielle Effekte: Sockel und Knoten müssen gewählt sein. Keine DPS-Berechnung oder Stapelung.'),'muted'));
-  section.append(el('h3',L('Détail des passifs couverts','Covered passive details','Details der abgedeckten Knoten')));
-  section.append(table([L('Passif / ID','Passive / ID','Knoten / ID'),L('Type','Type','Typ'),L('Alloué','Allocated','Gewählt'),L('Bonus identifiés','Identified modifiers','Bekannte Modifikatoren'),L('Effet du joyau / conversion','Jewel effect / conversion','Juweleneffekt / Umwandlung'),L('Source','Source','Quelle')],rows.map(q=>{const name=el('div');name.append(el('strong',q.n.name||q.n.id));if(q.n.name)name.append(el('small',q.n.id,'radiusId'));const bonuses=el('div');if(q.lines.length)q.lines.forEach(line=>bonuses.append(el('div',line)));else bonuses.textContent=L('Non renseigné','Unknown','Unbekannt');return [name,category(q.n),chosen.has(q.n.id)?'✓':'—',bonuses,effectCell(q),sourceLabels[q.source]||'—']})));
-  out.append(section);
+ const selectSocket=id=>{$('jewelEffectSocket').value=id;radiusSummary()};
+ out.append(table([L('Socket','Socket','Sockel'),L('Total','Total','Gesamt'),labels[2],labels[0],labels[1],labels[3],L('Alloués','Allocated','Gewählt'),L('Notables affectés','Affected notables','Betroffene Notables'),L('Notables alloués affectés','Affected allocated notables','Gewählte betroffene Notables')],records.map(x=>{
+  const button=el('button');button.append(socketLabel(x));button.classList.toggle('active',x.id===$('jewelEffectSocket').value);button.onclick=()=>selectSocket(x.id);
+  const affected=x.ns.filter(n=>kind(n)==='notable'&&AtlasJewelEffects.evaluate(kind(n),stats(n).lines,x.parsed.rules).affected);
+  return [button,x.ns.length,...['notable','small','attribute','keystone'].map(k=>x.ns.filter(n=>kind(n)===k).length),x.ns.filter(n=>chosen.has(n.id)).length,affected.length,affected.filter(n=>chosen.has(n.id)).length]})));
+ const x=records.find(x=>x.id===$('jewelEffectSocket').value)||records[0],p=selectedPool(x.id),pool=poolEntries(p.base);
+ const candidate=pool.find(e=>e.id===p.candidate),candidateText=candidate?AtlasJewelEffects.roll(candidate.text,p.roll):'',alternative=AtlasJewelEffects.parse(candidateText);
+ const rows=x.ns.map(n=>{const st=stats(n),k=kind(n);return {n,...st,effect:AtlasJewelEffects.evaluate(k,st.lines,x.parsed.rules),alternative:AtlasJewelEffects.evaluate(k,st.lines,alternative.rules)}}).sort((a,b)=>Number(chosen.has(b.n.id))-Number(chosen.has(a.n.id))||(a.n.name||a.n.id).localeCompare(b.n.name||b.n.id));
+ const section=el('section',undefined,'radiusSocketDetails');section.append(el('h3',x.id+' · '+x.ns.length+' '+L('passifs couverts','covered passives','abgedeckte Knoten')));
+ section.append(el('p',(chosen.has(x.id)?L('Socket alloué','Socket allocated','Sockel gewählt'):L('Socket non alloué — aucun gain actuel','Socket not allocated — no current gains','Sockel nicht gewählt — kein aktueller Gewinn'))+' · '+rows.filter(q=>q.lines.length).length+' / '+rows.length+' '+L('passifs renseignés','passives with known modifiers','Knoten mit bekannten Modifikatoren'),'muted'));
+ const grid=el('div',undefined,'jewelAnalysisGrid'),left=el('div'),right=el('aside',undefined,'jewelTotals');grid.append(left,right);section.append(grid);
+ function effectCell(effect){const e=el('div');for(const line of effect.added)e.append(el('div','+ '+line,'radiusEffect'));for(const c of effect.changes)e.append(el('div',c.before+' → '+c.after,c.kind==='conversion'||c.kind==='replace'?'radiusConversion':'radiusEffect'));for(const note of effect.notes)e.append(el('small',note,'radiusEvidence'));return e}
+ function poolBlock(target){const entries=pool.filter(e=>e.target===target);const d=el('details',undefined,'jewelPoolList');d.append(el('summary',entries.length+' '+L('affixes possibles · pool historique','possible affixes · historical pool','mögliche Affixe · historischer Pool')));const ul=el('ul');for(const e of entries){const li=el('li'),b=el('button',e.text);b.onclick=()=>{poolSettings.set(x.id,{...selectedPool(x.id),candidate:e.id});radiusSummary()};li.append(b);ul.append(li)}d.append(ul);return d}
+ function pairGroup(title,subset,target){
+  left.append(el('h3',title+' · '+subset.length));
+  if(!subset.length){left.append(el('p','—','muted'));return}
+  const list=el('div',undefined,'jewelPairList'),head=el('div',undefined,'jewelPair jewelPairHead');head.append(el('div',L('Passifs capturés · stats d’origine','Captured passives · base stats','Erfasste Knoten · Basiswerte')),el('div',L('Effets / transformations possibles','Effects / possible transformations','Effekte / mögliche Umwandlungen')));list.append(head);
+  for(const q of subset){
+   const pair=el('div',undefined,'jewelPair'),a=el('div'),b=el('div');
+   a.append(el('strong',q.n.name||q.n.id));a.append(el('small',q.n.id+' · '+category(q.n)+' · '+(chosen.has(q.n.id)?L('Alloué','Allocated','Gewählt'):L('Non alloué','Not allocated','Nicht gewählt')),chosen.has(q.n.id)?'allocatedLabel radiusEvidence':'radiusEvidence'));
+   if(q.lines.length)q.lines.forEach(line=>a.append(el('div',line)));else a.append(el('div',L('Stats inconnues','Unknown stats','Unbekannte Werte'),'muted'));
+   a.append(el('small',sourceLabels[q.source]||'—','radiusEvidence'));
+   const known=effectCell(q.effect);if(known.childNodes.length){b.append(el('small',L('Joyau configuré','Configured jewel','Konfiguriertes Juwel'),'radiusEvidence'),known)}
+   if(candidate){const alt=effectCell(q.alternative);if(alt.childNodes.length){b.append(el('small',L('Scénario alternatif · non cumulé','Alternative scenario · not combined','Alternatives Szenario · nicht addiert'),'radiusEvidence'),alt)}}
+   if(!b.childNodes.length)b.append(el('div',L('Aucun effet déterminé','No determined effect','Kein bestimmter Effekt'),'muted'));
+   if(target&&(kind(q.n)===target))b.append(el('small',pool.filter(e=>e.target===target).length+' '+L('options historiques possibles · pool ci-dessous','historical options · pool below','historische Optionen · Pool unten'),'radiusEvidence'));
+   pair.append(a,b);list.append(pair);
+  }
+  left.append(list);if(target)left.append(poolBlock(target));
  }
+ pairGroup(L('Notables','Notables','Notables'),rows.filter(q=>kind(q.n)==='notable'),'notable');
+ pairGroup(L('Petits passifs et attributs','Small passives and attributes','Kleine Knoten und Attribute'),rows.filter(q=>['small','attribute'].includes(kind(q.n))),'small');
+ pairGroup(L('Autres passifs','Other passives','Andere Knoten'),rows.filter(q=>!['notable','small','attribute'].includes(kind(q.n))),null);
+ const custom=p.custom.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);if(custom.length){const d=el('div',undefined,'jewelPoolList');d.append(el('h3',L('Autres issues possibles · saisies manuellement','Other possible outcomes · user supplied','Andere mögliche Ergebnisse · manuell')));const ul=el('ul');custom.forEach(line=>ul.append(el('li',line)));d.append(ul,el('small',L('Non attribuées à un passif ; non incluses dans les totaux.','Not assigned to a passive; excluded from totals.','Keinem Knoten zugeordnet; nicht in Summen.')));left.append(d)}
+ function totals(title,field){
+  right.append(el('h3',title));const sum=new Map(),notes=new Set();
+  for(const q of rows){const result=AtlasJewelEffects.delta(q[field],q.lines);for(const [key,value] of result.values){if(!sum.has(key))sum.set(key,{current:0,potential:0});const v=sum.get(key);v.potential+=value;if(chosen.has(x.id)&&chosen.has(q.n.id))v.current+=value}for(const n of result.unresolved)notes.add(n)}
+  const fmt=(v,key)=>{const n=Math.round(v*10000)/10000;return (n>0?'+':'')+n+(key.startsWith('% ')?'%':'')};
+  if(sum.size){const t=el('table'),h=el('thead'),tr=el('tr');[L('Stat','Stat','Wert'),L('Actuel','Current','Aktuell'),L('Potentiel','Potential','Potenzial')].forEach(t=>tr.append(el('th',t)));h.append(tr);t.append(h);const body=el('tbody');for(const [key,v] of [...sum].sort((a,b)=>a[0].localeCompare(b[0]))){if(!v.current&&!v.potential)continue;const row=el('tr');row.append(el('td',key.replace(/^% /,'')),el('td',fmt(v.current,key)),el('td',fmt(v.potential,key)));body.append(row)}t.append(body);right.append(t)}else right.append(el('p',L('Aucun gain chiffrable reconnu.','No recognized numeric gain.','Kein berechenbarer Gewinn.'),'muted'));
+  if(notes.size){const d=el('details',undefined,'jewelPoolList');d.append(el('summary',notes.size+' '+L('effets non totalisés','effects not totalled','nicht summierte Effekte')));const ul=el('ul');[...notes].forEach(n=>ul.append(el('li',n)));d.append(ul);right.append(d)}
+ }
+ right.append(el('h3',L('Gains globaux du joyau','Global jewel gains','Globale Juwelengewinne')));
+ right.append(el('p',L('Écart par rapport aux passifs sans joyau. Actuel : socket et passifs alloués. Potentiel : tous les passifs couverts alloués, sans contrainte de points.','Delta versus passives without jewel. Current: socket and passives allocated. Potential: all covered passives allocated, ignoring point budget.','Differenz ohne Juwel. Aktuell: Sockel und Knoten gewählt. Potenzial: alle erfassten Knoten, ohne Punktebudget.'),'muted'));
+ totals(L('Joyau configuré','Configured jewel','Konfiguriertes Juwel'),'effect');
+ if(candidate){right.append(el('p',candidateText,'radiusEvidence'));totals(L('Alternative seule','Alternative only','Nur Alternative'),'alternative')}
+ right.append(el('p',L('Sommes partielles : seuls les modificateurs additifs simples sont agrégés. Aucun cumul entre joyaux, ni arrondi du jeu, ni calcul de DPS. Les pools ne sont pas cumulés.','Partial sums: only simple additive modifiers are aggregated. No cross-jewel stacking, game rounding or DPS. Pools are not summed.','Teilsummen: nur einfache additive Werte. Keine Kombination von Juwelen, Spielrundung oder DPS. Pools nicht addiert.'),'muted'));
+ if(x.parsed.unsupported.length)right.append(el('p',L('Affixes non simulés : ','Unsupported affixes: ','Nicht simulierte Affixe: ')+x.parsed.unsupported.join(' · '),'radiusEvidence'));
+ out.append(section);
 }
 function radiusPick(id){
  const n=cache?.nodes.get(id);if(!n||n.kind!=='jewel'){say('Sélectionne un socket de joyau.','Select a jewel socket.','Wähle einen Juwelensockel.');return}
- if(radiusCenters.has(id))radiusCenters.delete(id);else radiusCenters.add(id);
+ if(radiusCenters.has(id))radiusCenters.delete(id);else {radiusCenters.add(id);$('jewelEffectSocket').append(new Option(id,id));$('jewelEffectSocket').value=id}
  say('','','');radiusSummary();requestDraw();
 }
 $('radiusPreset').onchange=()=>{const v=$('radiusPreset').value;if(v!=='custom'){$('radiusOuter').value=[1000,1150,1300,1500][Number(v)];$('radiusInner').value=0}radiusSummary();requestDraw()};
@@ -199,10 +246,10 @@ $('ascReset').onclick=()=>{snapshot();ascChosen=new Set(ascNodes.filter(n=>n.sta
 $('plannerBudget').oninput=refresh;$('plannerPolicy').onchange=refresh;
 let lastVersion=$('plannerVersion').value;
 function showVersion(){const side=activeSide();cv[0].closest('.map').hidden=side!==0;cv[1].closest('.map').hidden=side!==1;$('plannerPolicy').disabled=side===0;$('sync').checked=false;lastSide=side;const z=Math.min(cv[side].clientWidth/2030,cv[side].clientHeight/2070);views[side]={x:1002,y:1024,z:Math.max(.18,z)};refresh()}
-$('plannerVersion').onchange=()=>{if(chosen.size&&!confirm(msg('Changer de version réinitialise les passifs principaux. Continuer ?','Changing version resets main passives. Continue?','Versionswechsel setzt Hauptpassive zurück. Fortfahren?'))){$('plannerVersion').value=lastVersion;return}root=null;chosen.clear();radiusCenters.clear();jewelEffects.clear();past=[];lastVersion=$('plannerVersion').value;say('','','');showVersion()};
+$('plannerVersion').onchange=()=>{if(chosen.size&&!confirm(msg('Changer de version réinitialise les passifs principaux. Continuer ?','Changing version resets main passives. Continue?','Versionswechsel setzt Hauptpassive zurück. Fortfahren?'))){$('plannerVersion').value=lastVersion;return}root=null;chosen.clear();radiusCenters.clear();jewelEffects.clear();poolSettings.clear();past=[];lastVersion=$('plannerVersion').value;say('','','');showVersion()};
 $('plannerReset').onclick=()=>{snapshot();root=null;chosen.clear();say('','','');refresh()};
 $('plannerUndo').onclick=()=>{const p=past.pop();if(!p)return;root=p.root;chosen=new Set(p.chosen);ascChosen=new Set(p.asc);refresh()};
-$('plannerExport').onclick=()=>{refresh();if($('plannerExport').disabled)return;const data={schema:'poe2-atlas-preview-build-v1',baseline:BASE_ID,treeVersion:$('plannerVersion').value,root,allocated:[...chosen],pointsUsed:mainCost(chosen),jewelRadiusPreview:{centers:[...radiusCenters],settings:radiusValues(),modifiers:Object.fromEntries([...jewelEffects].filter(([id])=>radiusCenters.has(id))),historicalScale:radiusScale,approximate:activeSide()===1},budget:budget('plannerBudget'),policy:activeSide()===0?'historical':$('plannerPolicy').value,ascendancy:{source:HIST_ASC.source,id:ascTree?.id||null,allocated:[...ascChosen],budget:budget('ascBudget')},disclaimer:'Experimental preview, historical ascendancy only; not a game or PoB build code.'};const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='PoE2_preview_build.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)};
+$('plannerExport').onclick=()=>{refresh();if($('plannerExport').disabled)return;const data={schema:'poe2-atlas-preview-build-v1',baseline:BASE_ID,treeVersion:$('plannerVersion').value,root,allocated:[...chosen],pointsUsed:mainCost(chosen),jewelRadiusPreview:{centers:[...radiusCenters],settings:radiusValues(),modifiers:Object.fromEntries([...jewelEffects].filter(([id])=>radiusCenters.has(id))),poolScenarios:Object.fromEntries([...poolSettings].filter(([id])=>radiusCenters.has(id))),historicalScale:radiusScale,approximate:activeSide()===1},budget:budget('plannerBudget'),policy:activeSide()===0?'historical':$('plannerPolicy').value,ascendancy:{source:HIST_ASC.source,id:ascTree?.id||null,allocated:[...ascChosen],budget:budget('ascBudget')},disclaimer:'Experimental preview, historical ascendancy only; not a game or PoB build code.'};const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='PoE2_preview_build.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)};
 const prevRender=renderAll;renderAll=function(){prevRender();$('plannerPanel').hidden=mode!=='planner';$('modePlanner').classList.toggle('active',mode==='planner');refresh()};
 const prevLanguage=setLanguage;setLanguage=function(l){prevLanguage(l);classOptions();refresh()};
 $('modePlanner').onclick=()=>{const u=new URL(location.href);u.searchParams.set('view','planner');u.hash='';window.open(u.href,'_blank','noopener')};
@@ -222,10 +269,10 @@ if(dedicated){
  quick.append(quickMetric('uiQuickPoints','','quickPoints'),quickMetric('uiQuickAsc','asc','quickAsc'),quickMetric('uiQuickRisk','risk','quickRisk'));
  const actions=document.createElement('div');actions.className='quickTools';
  function jump(label,target){const b=document.createElement('button');b.dataset.i=label;b.onclick=()=>$(target).scrollIntoView({block:'start'});return b}
- actions.append(jump('uiQuickSettings','plannerPanel'),jump('uiQuickJewels','jewelRadiusPanel'));const toggle=document.createElement('button');toggle.id='quickRadius';toggle.dataset.i='radiusEnabled';toggle.setAttribute('aria-pressed','false');toggle.onclick=()=>{$('radiusEnabled').checked=!$('radiusEnabled').checked;$('radiusEnabled').dispatchEvent(new Event('change'))};actions.append(toggle);const undo=document.createElement('button');undo.id='quickUndo';undo.dataset.i='undo';undo.onclick=()=>$('plannerUndo').click();actions.append(undo);quick.append(actions);document.querySelector('.maps').before(quick);
+ actions.append(jump('uiQuickSettings','plannerPanel'));const toggle=document.createElement('button');toggle.id='quickRadius';toggle.dataset.i='uiQuickJewels';toggle.onclick=()=>{$('jewelRadiusPanel').scrollIntoView({block:'start'})};actions.append(toggle);const undo=document.createElement('button');undo.id='quickUndo';undo.dataset.i='undo';undo.onclick=()=>$('plannerUndo').click();actions.append(undo);quick.append(actions);document.querySelector('.maps').before(quick);
  const oldRefresh=refresh;refresh=function(){oldRefresh();$('quickPoints').textContent=$('plannerCount').textContent;$('quickAsc').textContent=$('ascCount').textContent;$('quickRisk').textContent=$('plannerRisk').textContent;$('quickUndo').disabled=$('plannerUndo').disabled};
  const oldRadiusChange=$('radiusEnabled').onchange;
- function radiusUI(){const on=$('radiusEnabled').checked;$('radiusControls').hidden=!on;toggle.classList.toggle('active',on);toggle.setAttribute('aria-pressed',String(on))}
+ function radiusUI(){const on=$('radiusEnabled').checked;$('radiusControls').hidden=!on;toggle.classList.toggle('active',on);toggle.title=on?msg('Rayon actif','Radius active','Radius aktiv'):msg('Rayon inactif','Radius inactive','Radius inaktiv')}
  $('radiusEnabled').onchange=()=>{radiusUI();oldRadiusChange()};radiusUI();
  function locatePlanner(){const query=$('search').value.trim().toLowerCase();if(!query||!cache)return;const ns=[...cache.nodes.values()];const n=ns.find(n=>n.id.toLowerCase()===query||(activeSide()===0&&n.id.toLowerCase()==='o'+query))||ns.find(n=>n.name?.toLowerCase()===query)||ns.find(n=>n.name?.toLowerCase().includes(query));if(!n){say('Aucun résultat sur cet arbre.','No result on this tree.','Kein Ergebnis in diesem Baum.');return}views[activeSide()]={x:n.x,y:n.y,z:4};lastSide=activeSide();requestDraw();say('','', '')}
  $('find').onclick=locatePlanner;$('search').onkeydown=e=>{if(e.key==='Enter')locatePlanner()};
