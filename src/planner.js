@@ -49,6 +49,12 @@ poolRoll:['Valeur du roll','Roll value','Wurfwert'],
 poolHelp:['Pool PoB historique : les options sont alternatives, non cumulées. Le filtre indique les bases compatibles d’après les poids positifs exportés, pas les combinaisons garanties en 1.0.','Historical PoB pool: options are alternatives, not cumulative. Base filter uses exported positive weights; combinations and 1.0 availability are not guaranteed.','Historischer PoB-Pool: Alternativen, nicht kumulativ. Basen nach positiven Gewichten; 1.0 nicht bestätigt.'],
 poolCustom:['Autres transformations possibles (une alternative par ligne, non cumulées)','Other possible outcomes (one alternative per line; not summed)','Andere mögliche Ergebnisse (eine Alternative pro Zeile, nicht addiert)']
 });
+Object.assign(words,{
+buildStatsTitle:['Bilan des statistiques du build','Build stat overview','Build-Statistikübersicht'],
+buildStatsShow:['Afficher le bilan','Show breakdown','Übersicht anzeigen'],
+buildStatsHide:['Masquer le bilan','Hide breakdown','Übersicht ausblenden'],
+buildStatsQuick:['Statistiques','Build stats','Build-Werte']
+});
 for(const [k,v] of Object.entries(words)){I[k]=v.slice(0,2);DE_UI[k]=v[2]}
 const msg=(fr,en,de)=>lang==='fr'?fr:lang==='de'?de:en;
 let root=null,chosen=new Set(),past=[],ascChosen=new Set(),ascTree=null,ascNodes=[],cache=null;
@@ -88,8 +94,63 @@ $('jewelEffectClear').onclick=()=>{jewelEffects.delete($('jewelEffectSocket').va
 for(const [id,field] of [['jewelPoolBase','base'],['jewelPoolCandidate','candidate'],['jewelPoolRoll','roll'],['jewelCustomPool','custom']]){
  $(id)[field==='custom'?'oninput':'onchange']=()=>{const socket=$('jewelEffectSocket').value;if(!socket)return;const p={...selectedPool(socket),[field]:$(id).value};if(field==='base')p.candidate='';poolSettings.set(socket,p);radiusSummary()}
 }
+function buildStats(){
+ if(mode!=='planner'||!cache)return;
+ const L=msg,out=$('buildStatsResults'),r=radiusValues();
+ const bucketNames={historical:'0.5',observed:L('1.0 · tooltip rapporté','1.0 · reported tooltip','1.0 · gemeldeter Tooltip'),reported:L('1.0 · source rapportée','1.0 · reported source','1.0 · gemeldete Quelle'),estimated:L('1.0 · estimation','1.0 · estimated','1.0 · Schätzung'),projected:L('Projection 0.5','0.5 projection','0.5-Projektion'),ascendancy:L('Ascendance 0.5','0.5 ascendancy','Aufstieg 0.5'),unknown:L('Inconnu','Unknown','Unbekannt')};
+ const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
+ function statSet(n){
+  const groups=activeSide()===0?[['historical',n.stats]]:[['observed',n.observedStats],['reported',n.reportedOfficialStats],['estimated',n.estimatedStats],['projected',n.projectedHistoricalStats]];
+  for(const [bucket,lines] of groups)if(Array.isArray(lines)&&lines.some(x=>typeof x==='string'&&x.trim()))return {bucket,lines:[...new Set(lines.filter(x=>typeof x==='string'&&x.trim()).map(clean))]};
+  return {bucket:'unknown',lines:[]};
+ }
+ const warnings=[],sockets=[];
+ if(r){for(const id of radiusCenters){
+  if(!chosen.has(id))continue;
+  const n=cache.nodes.get(id),text=jewelEffects.get(id)||'';if(!n||!text.trim())continue;
+  const parsed=AtlasJewelEffects.parse(text);sockets.push({n,parsed});
+  if(parsed.unsupported.length)warnings.push(id+': '+parsed.unsupported.join(' · '));
+ }}else if(radiusCenters.size)warnings.push(L('Rayon invalide : effets des joyaux omis.','Invalid radius: jewel effects omitted.','Ungültiger Radius: Juweleneffekte ausgelassen.'));
+ const connectedMain=connected(cache.adj,root,chosen).size===chosen.size;
+ if(!connectedMain)warnings.push(L('Allocation déconnectée : bilan de la sélection, pas un build valide.','Disconnected allocation: selection breakdown, not a valid build.','Nicht verbundene Auswahl: kein gültiger Build.'));
+ if(mainCost(chosen)>budget('plannerBudget')||ascCost(ascChosen)>budget('ascBudget'))warnings.push(L('Budget dépassé.','Point budget exceeded.','Punktebudget überschritten.'));
+ const nodes=[];
+ for(const id of chosen){
+  const n=cache.nodes.get(id);if(!n){nodes.push({id,name:id,bucket:'unknown',lines:[],effects:[]});continue}
+  // A socket is not a passive-stat source; its item modifiers outside the radius are not simulated.
+  if(n.kind==='jewel')continue;
+  const st=statSet(n);let k=n.kind;
+  if(k==='small'){const old=activeSide()===0?n:(n.oldId&&OLD[n.oldId.slice(1)]);if(old&&/^(attribute|strength|dexterity|intelligence)$/i.test(old.name||'')&&old.stats?.length===1&&/^\+\d+ to (?:any )?(?:Attribute|Strength|Dexterity|Intelligence)$/i.test(clean(old.stats[0])))k='attribute'}
+  const effects=[];
+  if(r)for(const socket of sockets){if(!covered(socket.n,n,r))continue;if(socket.parsed.unsupported.length){effects.push({affected:false,added:[],changes:[],notes:[L('Affixes incomplets : effets du socket non totalisés.','Incomplete affixes: socket effects not totalled.','Unvollständige Affixe: Effekte nicht summiert.')]});continue}
+   effects.push(AtlasJewelEffects.evaluate(k,st.lines,socket.parsed.rules));
+  }
+  nodes.push({id,name:n.name||id,...st,effects});
+ }
+ for(const n of ascNodes)if(ascChosen.has(n.id)&&!n.start)nodes.push({id:'ASC:'+n.id,name:n.name||n.id,bucket:'ascendancy',lines:(n.stats||[]).map(clean),effects:[]});
+ const result=AtlasJewelEffects.summarizeBuild(nodes);
+ $('buildStatsCoverage').textContent=result.coverage.known+' / '+result.coverage.nodes+' '+L('passifs alloués avec des stats renseignées','allocated passives with available modifiers','gewählte Knoten mit bekannten Werten')+' · '+sockets.length+' '+L('joyaux configurés et alloués','configured allocated jewels','konfigurierte gewählte Juwelen');
+ $('buildStatsToggle').textContent=tr(out.hidden?'buildStatsShow':'buildStatsHide');$('buildStatsToggle').setAttribute('aria-expanded',String(!out.hidden));
+ if(out.hidden)return;
+ const wasOpen=out.querySelector('details')?.open||false;out.replaceChildren();
+ out.append(el('p',L('Sommes partielles de modificateurs additifs, par provenance. Les valeurs 1.0 ne sont pas garanties. Les gains des joyaux sont des écarts, sans scénarios alternatifs, équipement, DPS ni arrondis du jeu.','Partial additive modifier sums by evidence source. 1.0 values are not guaranteed. Jewel gains are deltas; no alternative scenarios, gear, DPS or game rounding.','Partielle additive Summen nach Quelle. 1.0-Werte nicht bestätigt. Juwelen-Differenzen ohne Alternativen, Ausrüstung, DPS oder Spielrundung.'),'muted'));
+ if(warnings.length)for(const warning of warnings)out.append(el('p',warning,'radiusConversion'));
+ const wrap=el('div',undefined,'buildStatsTable'),table=el('table'),head=el('thead'),hr=el('tr');
+ [L('Statistique','Stat','Wert'),L('Provenance','Evidence','Quelle'),L('Passifs','Passives','Knoten'),L('Écart joyaux','Jewel delta','Juwelen-Differenz'),L('Sous-total','Subtotal','Zwischensumme')].forEach(t=>hr.append(el('th',t)));head.append(hr);table.append(head);
+ const body=el('tbody'),fmt=(v,key)=>{const n=Math.round(v*10000)/10000;return (n>0?'+':'')+n+(key.startsWith('% ')?'%':'')};
+ for(const [key,values] of [...result.totals].sort((a,b)=>a[0].localeCompare(b[0]))){for(const bucket of Object.keys(bucketNames)){
+  const base=values[bucket]||0,jewel=values['jewel:'+bucket]||0;if(!base&&!jewel)continue;
+  const row=el('tr');row.append(el('td',key.replace(/^% /,'')),el('td',bucketNames[bucket]),el('td',fmt(base,key)),el('td',fmt(jewel,key),jewel<0?'loss':jewel>0?'gain':''),el('td',fmt(base+jewel,key)));body.append(row)
+ }}
+ table.append(body);wrap.append(table);if(body.childNodes.length)out.append(wrap);else out.append(el('p',L('Aucun modificateur additif reconnu.','No recognized additive modifiers.','Keine erkannten additiven Modifikatoren.'),'muted'));
+ if(result.unresolved.length){
+  const d=el('details');d.open=wasOpen;d.append(el('summary',result.unresolved.length+' '+L('modificateurs inconnus ou non totalisés','unknown or non-totalled modifiers','unbekannte oder nicht summierte Modifikatoren')));
+  const list=el('div',undefined,'buildStatsUnresolved');for(const u of result.unresolved){const p=el('p');p.append(el('strong',u.name+' · '),document.createTextNode(u.text),el('small',' · '+(bucketNames[u.bucket.replace(/^jewel:/,'')]||u.bucket)));list.append(p)}d.append(list);out.append(d)
+ }
+}
+$('buildStatsToggle').onclick=()=>{$('buildStatsResults').hidden=!$('buildStatsResults').hidden;buildStats()};
 function radiusSummary(){
- const out=$('radiusResults');out.replaceChildren();effectConfig();
+ const out=$('radiusResults');out.replaceChildren();effectConfig();buildStats();
  if(!$('radiusEnabled').checked||!cache)return;
  const r=radiusValues(),L=msg;
  const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
@@ -269,7 +330,7 @@ if(dedicated){
  quick.append(quickMetric('uiQuickPoints','','quickPoints'),quickMetric('uiQuickAsc','asc','quickAsc'),quickMetric('uiQuickRisk','risk','quickRisk'));
  const actions=document.createElement('div');actions.className='quickTools';
  function jump(label,target){const b=document.createElement('button');b.dataset.i=label;b.onclick=()=>$(target).scrollIntoView({block:'start'});return b}
- actions.append(jump('uiQuickSettings','plannerPanel'));const toggle=document.createElement('button');toggle.id='quickRadius';toggle.dataset.i='uiQuickJewels';toggle.onclick=()=>{$('jewelRadiusPanel').scrollIntoView({block:'start'})};actions.append(toggle);const undo=document.createElement('button');undo.id='quickUndo';undo.dataset.i='undo';undo.onclick=()=>$('plannerUndo').click();actions.append(undo);quick.append(actions);document.querySelector('.maps').before(quick);
+ actions.append(jump('uiQuickSettings','plannerPanel'),jump('buildStatsQuick','buildStatsPanel'));const toggle=document.createElement('button');toggle.id='quickRadius';toggle.dataset.i='uiQuickJewels';toggle.onclick=()=>{$('jewelRadiusPanel').scrollIntoView({block:'start'})};actions.append(toggle);const undo=document.createElement('button');undo.id='quickUndo';undo.dataset.i='undo';undo.onclick=()=>$('plannerUndo').click();actions.append(undo);quick.append(actions);document.querySelector('.maps').before(quick);
  const oldRefresh=refresh;refresh=function(){oldRefresh();$('quickPoints').textContent=$('plannerCount').textContent;$('quickAsc').textContent=$('ascCount').textContent;$('quickRisk').textContent=$('plannerRisk').textContent;$('quickUndo').disabled=$('plannerUndo').disabled};
  const oldRadiusChange=$('radiusEnabled').onchange;
  function radiusUI(){const on=$('radiusEnabled').checked;$('radiusControls').hidden=!on;toggle.classList.toggle('active',on);toggle.title=on?msg('Rayon actif','Radius active','Radius aktiv'):msg('Rayon inactif','Radius inactive','Radius inaktiv')}
