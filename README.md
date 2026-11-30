@@ -45,6 +45,12 @@ A visual match does not establish that the node's name, modifiers, numerical val
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md). Use the Atlas to match nodes, classify new ones, edit observed tooltip text, map connections, or review uncertain matches. Click **Submit my contribution** in the Atlas, download your JSON, then open the [contribution form](https://github.com/Solskar/poe2-community-tree-atlas/issues/new?template=contribution.yml), attach the file, confirm the terms and submit. A free GitHub account is required; no coding is needed. Do not include private information. Contributions are reviewed before they enter the maintained dataset; conflicting proposals do not overwrite existing observations automatically.
 
+## Experimental preview build planner
+
+Choose **6 · Build planner**, set your passive point budget (default 113), select a visually checked starting marker on the preview map, and click a target to allocate the shortest available path. Confirmed connections are the default; historical projections are opt-in and shown as dashed orange links. Click an allocated node to remove it only if the remaining build stays connected. Build allocations are separate from contributions; export a standalone JSON (not a PoB or game build code). A chosen start is assumed free and is not a verified class start.
+
+Select a class and historical ascendancy to show its tree in the centre of the preview map. The ascendancy uses a separate adjustable budget (default 8), historical data from the pinned GGG 0.5 export, and a schematic central layout. There are 22 directly positioned historical ascendancy trees; Abyssal Lich is omitted because it uses overrides rather than its own positioned graph. Unknown future ascendancies and exclusive multiple-choice options are not simulated. These are experimental paths, not validated 1.0 builds. Allocation is in-memory; export before reloading.
+
 ## For developers
 
 - [Generic graph JSON](data/community-tree.json): node coordinates, annotations, observed and projected edges, confirmed adjacency and confidence metadata.
