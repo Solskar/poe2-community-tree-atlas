@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.1 — graph-only view, 2026-11-30
+
+- Toggle the preview background independently of the historical tree, retaining zoom and position.
+- Optional recorded-node filter in graph mode; annotated socket candidates remain visible.
+- Confirmed-edges-only filter also hides projected historical links.
+- No changes to the baseline, contribution schema, or local storage key.
+
 ## v0.1.0 — public preview candidate (Atlas V7.2), 2026-11-30
 
 - Side-by-side historical and preview trees; English default, French available.
