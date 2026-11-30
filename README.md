@@ -57,6 +57,8 @@ Both published JSON snapshots are initial baseline exports; use the in-app expor
 
 `index.html` is the generated, standalone distribution. The readable application logic is in `src/app.js`; markup and CSS are in `src/template.html`; the input data and third-party visuals are separate under `data/` and `assets/`.
 
+Maintainer workflow: after the automated build is installed, push source changes to a branch in this repository and wait for **Rebuild Atlas** under Actions. The workflow updates `index.html` and `SHA256SUMS.txt` on that branch if necessary. Review the generated commit before merging into `main`. Fork contributions must be reviewed and copied to a trusted maintainer branch before automated builds. A merge into `main` remains the publication step.
+
 To regenerate exactly the bundled HTML, run `python scripts/build.py` with Python 3 (standard library only). The script recomputes the inline-script CSP hash. No npm dependencies, downloads or build-time network access are needed. Compare the rebuilt file with the published SHA-256 manifest. Do not manually edit the generated script without rebuilding its CSP hash.
 
 ## Privacy and security
