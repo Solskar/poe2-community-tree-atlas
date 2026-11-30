@@ -51,6 +51,12 @@ Choose **Open build planner** to open a separate browser tab. Select the histori
 
 Select a class and historical ascendancy to show its tree in the centre of the preview map. The ascendancy uses a separate adjustable budget (default 8), historical data from the pinned GGG 0.5 export, and a schematic central layout. There are 22 directly positioned historical ascendancy trees; Abyssal Lich is omitted because it uses overrides rather than its own positioned graph. Unknown future ascendancies and exclusive multiple-choice options are not simulated. These are experimental paths, not validated 1.0 builds. Allocation is in-memory; export before reloading.
 
+### Jewel radius preview
+
+In the dedicated build planner, enable **Jewel radius tool** and click any classified jewel socket to toggle its circle without spending points. Compare several sockets at the same radius setting. Small, Medium, Large and Very Large presets use the historical PoB values 1000, 1150, 1300 and 1500, with its documented game distance multiplier of 1.2 and the Atlas historical scale of 0.077 image pixels per world unit. Custom inner/outer radii and percentage radius increases are supported. The 1.0 preview circles are dashed because registration and future game values are not verified. Counts include geometrically covered nodes, with small, notable, allocated and unknown counts separated; these are not jewel-specific eligibility or stat calculations. Unallocated sockets are flagged. Missing preview markers and potential duplicate markers limit accuracy. Ascendancy nodes are excluded.
+
+References: [PoB radius definitions](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/dev/src/Modules/Data.lua), [game constants](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/dev/src/Data/Misc.lua), [radius membership](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/dev/src/Classes/PassiveTree.lua).
+
 ## For developers
 
 - [Generic graph JSON](data/community-tree.json): node coordinates, annotations, observed and projected edges, confirmed adjacency and confidence metadata.

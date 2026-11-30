@@ -18,12 +18,53 @@ plannerHelp:['Clique sur le premier passif : il coûte 1 point. Puis clique sur 
 plannerBack:['Retour à l’Atlas','Back to Atlas','Zurück zum Atlas'],
 plannerJewels:['Joyaux alloués (candidats en 1.0)','Allocated jewels (candidates in 1.0)','Gewählte Juwelen (1.0-Kandidaten)']
 });
+Object.assign(words,{
+radiusEnabled:['Rayon des joyaux','Jewel radius tool','Juwelenradius'],
+radiusHelp:['Active cet outil puis clique sur un socket pour afficher ou retirer son cercle, sans allouer de points.','Enable and click a jewel socket to toggle its circle without allocating points.','Aktivieren und einen Juwelensockel anklicken, ohne Punkte zu vergeben.'],
+radiusPreset:['Taille','Radius','Radius'],radiusSmall:['Petit · 1000','Small · 1000','Klein · 1000'],radiusMedium:['Moyen · 1150','Medium · 1150','Mittel · 1150'],radiusLarge:['Grand · 1300','Large · 1300','Groß · 1300'],radiusVeryLarge:['Très grand · 1500','Very large · 1500','Sehr groß · 1500'],radiusCustom:['Personnalisé / anneau','Custom / annulus','Benutzerdefiniert / Ring'],radiusOuter:['Rayon extérieur','Outer radius','Außenradius'],radiusInner:['Rayon intérieur','Inner radius','Innenradius'],radiusIncrease:['Rayon augmenté (%)','Increased radius (%)','Erhöhter Radius (%)'],radiusClear:['Effacer les cercles','Clear circles','Kreise löschen']
+});
 for(const [k,v] of Object.entries(words)){I[k]=v.slice(0,2);DE_UI[k]=v[2]}
 const msg=(fr,en,de)=>lang==='fr'?fr:lang==='de'?de:en;
 let root=null,chosen=new Set(),past=[],ascChosen=new Set(),ascTree=null,ascNodes=[],cache=null;
 const dedicated=new URLSearchParams(location.search).get('view')==='planner';
 const activeSide=()=>$('plannerVersion').value==='0.5'?0:1;
 const mainCost=set=>set.size;
+// Historical GGG coordinates: pixel = world * .077 + translation.
+// PoB Data.lua radii are multiplied by PassiveTreeJewelDistanceMultiplier (1.2).
+// The same registration is only an approximation on the 1.0 preview.
+const radiusScale=.077*1.2,radiusCenters=new Set(),radiusColors=['#78cfff','#c8a0ff','#82e4b7','#ffab75','#f4e47f','#f38fb7'];
+function radiusValues(){
+ const outer=Number($('radiusOuter').value),inner=Number($('radiusInner').value),increase=Number($('radiusIncrease').value);
+ if(!Number.isFinite(outer)||!Number.isFinite(inner)||!Number.isFinite(increase)||outer<=0||outer>5000||inner<0||inner>=outer||increase< -99||increase>300)return null;
+ const scale=radiusScale*(1+increase/100);
+ return {inner,outer,increase,innerPx:inner*scale,outerPx:outer*scale};
+}
+function covered(center,n,r){const dx=n.x-center.x,dy=n.y-center.y,d=dx*dx+dy*dy;return n.id!==center.id&&d>=r.innerPx*r.innerPx-1e-8&&d<=r.outerPx*r.outerPx+1e-8}
+function radiusCandidates(center,r){return [...cache.nodes.values()].filter(n=>covered(center,n,r)&&n.kind!=='decorative'&&n.kind!=='class_start')}
+function radiusSummary(){
+ const out=$('radiusResults');out.replaceChildren();
+ if(!$('radiusEnabled').checked||!cache)return;
+ const r=radiusValues();
+ if(!r){out.textContent=msg('Rayons invalides : 0 ≤ intérieur < extérieur.','Invalid radii: 0 ≤ inner < outer.','Ungültige Radien: 0 ≤ innen < außen.');return}
+ const note=document.createElement('p');note.className='muted';note.textContent=activeSide()===0?msg('Géométrie historique 0.5. Couverture géométrique, pas une simulation des affixes.','Historical 0.5 geometry. Geometric coverage, not an affix simulation.','Historische Geometrie 0.5. Geometrische Abdeckung, keine Affixsimulation.'):msg('Aperçu 1.0 : rayon et positions approximatifs, passifs non relevés éventuellement absents.','1.0 preview: approximate radius and positions; undocumented passives may be missing.','1.0-Vorschau: angenäherter Radius und Positionen; nicht erfasste Knoten können fehlen.');
+ out.append(note);
+ for(const [i,id] of [...radiusCenters].entries()){
+  const center=cache.nodes.get(id);if(!center||center.kind!=='jewel')continue;
+  const ns=radiusCandidates(center,r),small=ns.filter(n=>['small','attribute'].includes(n.kind)).length,notable=ns.filter(n=>n.kind==='notable').length,allocated=ns.filter(n=>chosen.has(n.id)).length,unknown=ns.filter(n=>!['small','attribute','notable','keystone','jewel'].includes(n.kind)).length;
+  const line=document.createElement('p');line.style.borderLeft='3px solid '+radiusColors[i%radiusColors.length];line.style.paddingLeft='8px';
+  line.textContent=id+' · '+msg('Dans le rayon : ','In radius: ','Im Radius: ')+ns.length+' · '+msg('Petits : ','Small: ','Klein: ')+small+' · '+msg('Notables : ','Notables: ','Bedeutend: ')+notable+' · '+msg('Alloués : ','Allocated: ','Gewählt: ')+allocated+' · '+msg('Non classés : ','Unclassified: ','Unklassifiziert: ')+unknown+(chosen.has(id)?'':msg(' · socket non alloué',' · socket not allocated',' · Sockel nicht gewählt'));
+  const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent=msg('Passifs couverts','Covered passives','Abgedeckte Knoten');details.append(summary);const list=document.createElement('div');list.textContent=ns.map(n=>(chosen.has(n.id)?'✓ ':'')+(n.name||n.id)+' ['+n.id+']').join(' · ');details.append(list);out.append(line,details)
+ }
+}
+function radiusPick(id){
+ const n=cache?.nodes.get(id);if(!n||n.kind!=='jewel'){say('Sélectionne un socket de joyau.','Select a jewel socket.','Wähle einen Juwelensockel.');return}
+ if(radiusCenters.has(id))radiusCenters.delete(id);else radiusCenters.add(id);
+ say('','','');radiusSummary();requestDraw();
+}
+$('radiusPreset').onchange=()=>{const v=$('radiusPreset').value;if(v!=='custom'){$('radiusOuter').value=[1000,1150,1300,1500][Number(v)];$('radiusInner').value=0}radiusSummary();requestDraw()};
+for(const id of ['radiusOuter','radiusInner','radiusIncrease'])$(id).oninput=()=>{if(id!=='radiusIncrease')$('radiusPreset').value='custom';radiusSummary();requestDraw()};
+$('radiusEnabled').onchange=()=>{radiusSummary();requestDraw()};
+$('radiusClear').onclick=()=>{radiusCenters.clear();radiusSummary();requestDraw()};
 const key=(a,b)=>JSON.stringify([a,b].sort());
 const budget=id=>Math.max(0,Math.min(id==='ascBudget'?20:500,Math.floor(Number($(id).value)||0)));
 function topology(){
@@ -64,9 +105,10 @@ function refresh(){
  $('plannerExport').disabled=!root||linked.size!==chosen.size||mainCost(chosen)>budget('plannerBudget')||ascCost(ascChosen)>budget('ascBudget');
  $('ascCount').textContent=ascCost(ascChosen)+' / '+budget('ascBudget');
  if(root&&linked.size!==chosen.size)say('Allocation déconnectée : réinitialise ou rétablis la politique précédente.','Disconnected allocation: reset or restore the previous policy.','Nicht verbundene Auswahl: zurücksetzen oder frühere Richtlinie wiederherstellen.');
- requestDraw();
+ radiusSummary();requestDraw();
 }
 function pickMain(id){
+ if($('radiusEnabled').checked){radiusPick(id);return}
  if(!cache?.nodes.has(id)){say('Repère non documenté ou exclu.','Unknown or excluded marker.','Unbekannte oder ausgeschlossene Markierung.');return}
  if(!root){if(budget('plannerBudget')<1){say('Budget dépassé.','Point budget exceeded.','Punktebudget überschritten.');return}snapshot();root=id;chosen=new Set([id]);say('','','');refresh();return}
  if(chosen.has(id)){
@@ -102,16 +144,17 @@ $('ascReset').onclick=()=>{snapshot();ascChosen=new Set(ascNodes.filter(n=>n.sta
 $('plannerBudget').oninput=refresh;$('plannerPolicy').onchange=refresh;
 let lastVersion=$('plannerVersion').value;
 function showVersion(){const side=activeSide();cv[0].closest('.map').hidden=side!==0;cv[1].closest('.map').hidden=side!==1;$('plannerPolicy').disabled=side===0;$('sync').checked=false;lastSide=side;const z=Math.min(cv[side].clientWidth/2030,cv[side].clientHeight/2070);views[side]={x:1002,y:1024,z:Math.max(.18,z)};refresh()}
-$('plannerVersion').onchange=()=>{if(chosen.size&&!confirm(msg('Changer de version réinitialise les passifs principaux. Continuer ?','Changing version resets main passives. Continue?','Versionswechsel setzt Hauptpassive zurück. Fortfahren?'))){$('plannerVersion').value=lastVersion;return}root=null;chosen.clear();past=[];lastVersion=$('plannerVersion').value;say('','','');showVersion()};
+$('plannerVersion').onchange=()=>{if(chosen.size&&!confirm(msg('Changer de version réinitialise les passifs principaux. Continuer ?','Changing version resets main passives. Continue?','Versionswechsel setzt Hauptpassive zurück. Fortfahren?'))){$('plannerVersion').value=lastVersion;return}root=null;chosen.clear();radiusCenters.clear();past=[];lastVersion=$('plannerVersion').value;say('','','');showVersion()};
 $('plannerReset').onclick=()=>{snapshot();root=null;chosen.clear();say('','','');refresh()};
 $('plannerUndo').onclick=()=>{const p=past.pop();if(!p)return;root=p.root;chosen=new Set(p.chosen);ascChosen=new Set(p.asc);refresh()};
-$('plannerExport').onclick=()=>{refresh();if($('plannerExport').disabled)return;const data={schema:'poe2-atlas-preview-build-v1',baseline:BASE_ID,treeVersion:$('plannerVersion').value,root,allocated:[...chosen],pointsUsed:mainCost(chosen),budget:budget('plannerBudget'),policy:activeSide()===0?'historical':$('plannerPolicy').value,ascendancy:{source:HIST_ASC.source,id:ascTree?.id||null,allocated:[...ascChosen],budget:budget('ascBudget')},disclaimer:'Experimental preview, historical ascendancy only; not a game or PoB build code.'};const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='PoE2_preview_build.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)};
+$('plannerExport').onclick=()=>{refresh();if($('plannerExport').disabled)return;const data={schema:'poe2-atlas-preview-build-v1',baseline:BASE_ID,treeVersion:$('plannerVersion').value,root,allocated:[...chosen],pointsUsed:mainCost(chosen),jewelRadiusPreview:{centers:[...radiusCenters],settings:radiusValues(),historicalScale:radiusScale,approximate:activeSide()===1},budget:budget('plannerBudget'),policy:activeSide()===0?'historical':$('plannerPolicy').value,ascendancy:{source:HIST_ASC.source,id:ascTree?.id||null,allocated:[...ascChosen],budget:budget('ascBudget')},disclaimer:'Experimental preview, historical ascendancy only; not a game or PoB build code.'};const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='PoE2_preview_build.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)};
 const prevRender=renderAll;renderAll=function(){prevRender();$('plannerPanel').hidden=mode!=='planner';$('modePlanner').classList.toggle('active',mode==='planner');refresh()};
 const prevLanguage=setLanguage;setLanguage=function(l){prevLanguage(l);classOptions();refresh()};
 $('modePlanner').onclick=()=>{const u=new URL(location.href);u.searchParams.set('view','planner');u.hash='';window.open(u.href,'_blank','noopener')};
 const prevSelect=selectNode;selectNode=function(side,h){if(mode!=='planner'){prevSelect(side,h);return}if(side===activeSide())pickMain(h.code)};
 for(const side of [0,1]){const oldUp=cv[side].onpointerup;cv[side].onpointerup=function(e){if(mode==='planner'&&side===activeSide()&&drag&&!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<=4&&ascNodes.length){const p=point(side,e);if(Math.hypot(p.x-1002,p.y-1024)<=93){drag=null;const n=ascLayout().map(n=>({n,d:Math.hypot(n.px-p.x,n.py-p.y)})).sort((a,b)=>a.d-b.d)[0];if(n&&n.d<=Math.max(5,9/views[side].z))pickAsc(n.n);return}}oldUp.call(this,e)}};
 const prevDraw=draw;draw=function(side){if(dedicated&&side!==activeSide())return;prevDraw(side);if(side!==activeSide()||mode!=='planner'||!cache)return;const c=cv[side],{w,h,d}=dims(c),v=views[side],g=c.getContext('2d');g.save();g.translate(w/2-v.x*v.z*d,h/2-v.y*v.z*d);g.scale(v.z*d,v.z*d);const z=v.z;
+ if($('radiusEnabled').checked){const r=radiusValues();if(r){for(const [i,id] of [...radiusCenters].entries()){const center=cache.nodes.get(id);if(!center)continue;const col=radiusColors[i%radiusColors.length];g.save();g.beginPath();g.arc(center.x,center.y,r.outerPx,0,Math.PI*2);if(r.innerPx>0){g.moveTo(center.x+r.innerPx,center.y);g.arc(center.x,center.y,r.innerPx,0,Math.PI*2,true)}g.fillStyle=col+'22';g.fill('evenodd');g.strokeStyle=col;g.lineWidth=2/z;g.setLineDash(activeSide()===1?[6/z,4/z]:[]);g.stroke();g.setLineDash([]);for(const n of radiusCandidates(center,r)){g.beginPath();g.arc(n.x,n.y,Math.max(3,3/z),0,Math.PI*2);g.strokeStyle=col;g.lineWidth=1.2/z;g.stroke()}g.restore()}}}
  for(const e of cache.edges){if(!chosen.has(e.a)||!chosen.has(e.b))continue;const a=cache.nodes.get(e.a),b=cache.nodes.get(e.b);g.strokeStyle=e.projected?'#f5b46b':'#f9db79';g.lineWidth=3/z;g.setLineDash(e.projected?[5/z,3/z]:[]);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}g.setLineDash([]);
  for(const id of chosen){const n=cache.nodes.get(id);if(!n)continue;g.beginPath();g.arc(n.x,n.y,Math.max(id===root?8:5,5/z),0,Math.PI*2);g.strokeStyle='#ffdc70';g.lineWidth=3/z;g.stroke()}
  if(ascNodes.length){const ns=ascLayout(),by=new Map(ns.map(n=>[n.id,n]));g.beginPath();g.arc(1002,1024,93,0,Math.PI*2);g.fillStyle='#10151df5';g.fill();g.strokeStyle='#c0a9fb';g.lineWidth=2/z;g.stroke();const seen=new Set();for(const n of ns)for(const id of n.edges){const b=by.get(id),k=key(n.id,id);if(!b||seen.has(k))continue;seen.add(k);g.strokeStyle=ascChosen.has(n.id)&&ascChosen.has(id)?'#ffdc70':'#68778a';g.lineWidth=1.6/z;g.beginPath();g.moveTo(n.px,n.py);g.lineTo(b.px,b.py);g.stroke()}for(const n of ns){g.beginPath();g.arc(n.px,n.py,n.start?5:n.notable?4:2.6,0,Math.PI*2);g.fillStyle=ascChosen.has(n.id)?'#ffdc70':n.choice?'#556070':'#97a9be';g.fill()}g.fillStyle='#e7edf6';g.font='8px system-ui';g.textAlign='center';g.fillText(ascTree.name+' · 0.5',1002,1110)}
