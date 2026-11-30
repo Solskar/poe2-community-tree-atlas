@@ -29,7 +29,7 @@ function snapshot(){past.push({root,chosen:[...chosen],asc:[...ascChosen]});if(p
 function say(fr,en,de){$('plannerStatus').textContent=msg(fr,en,de)}
 function ascGraph(){const adj=new Map(ascNodes.map(n=>[n.id,[]]));for(const n of ascNodes)for(const b of n.edges)if(adj.has(b)){if(!adj.get(n.id).some(e=>e.to===b))adj.get(n.id).push({to:b});if(!adj.get(b).some(e=>e.to===n.id))adj.get(b).push({to:n.id})}return adj}
 function ascCost(set){return ascNodes.filter(n=>set.has(n.id)&&!n.start&&!n.free&&!n.choice).length}
-function ascLayout(){if(!ascNodes.length)return [];const xs=ascNodes.map(n=>n.x),ys=ascNodes.map(n=>n.y),loX=Math.min(...xs),hiX=Math.max(...xs),loY=Math.min(...ys),hiY=Math.max(...ys),scale=150/Math.max(hiX-loX,hiY-loY,1);return ascNodes.map(n=>({...n,px:1002+(n.x-(loX+hiX)/2)*scale,py:1024+(n.y-(loY+hiY)/2)*scale}))}
+function ascLayout(){if(!ascNodes.length)return [];const xs=ascNodes.map(n=>n.x),ys=ascNodes.map(n=>n.y),loX=Math.min(...xs),hiX=Math.max(...xs),loY=Math.min(...ys),hiY=Math.max(...ys),scale=124/Math.max(hiX-loX,hiY-loY,1);return ascNodes.map(n=>({...n,px:1002+(n.x-(loX+hiX)/2)*scale,py:1024+(n.y-(loY+hiY)/2)*scale}))}
 function refresh(){
  if(mode!=='planner')return;
  cache=topology();
