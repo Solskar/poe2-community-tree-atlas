@@ -28,4 +28,8 @@ Import the contribution through the review workflow, not the backup restore comm
 
 A contribution issue is public after publication. If you want attribution, supply a pseudonym you are comfortable publishing. The repository is managed by the maintainer; contributors do not need write access.
 
-The project aims to make the factual observation dataset reusable by third-party tool developers. Submit only material you are entitled to share. The final code and contribution licensing policy must be agreed before public submissions are solicited.
+The project aims to make the factual observation dataset reusable by third-party tool developers. Submit only material you are entitled to share. 
+## Contribution licensing
+
+By submitting a mapping contribution for inclusion, you confirm that you are entitled to share it and dedicate your own original observations, mappings, classifications and connection records under [CC0 1.0 Universal](docs/CC0-DATA.md), to the extent you hold rights in them. You do not grant rights in third-party game assets, copied game text or screenshots; link to public evidence rather than uploading material you cannot license. Optional pseudonym attribution is welcome, but not a condition of CC0 reuse. Original code contributions are submitted under the [MIT license](LICENSE). Please explicitly confirm these terms in your contribution issue or pull request. Contributions without that confirmation will not be merged.
+
