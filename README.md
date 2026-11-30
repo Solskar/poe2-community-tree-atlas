@@ -71,6 +71,10 @@ The single **Jewel analysis** shortcut opens the radius panel. Enable the radius
 
 The embedded historical Time-Lost candidate pool is extracted from PoB ModJewel.lua (pinned blob in data/jewel-affix-pool.json), retaining positive-weight entries for small/notable passives and general effect scaling. Filter by base and preview one minimum or maximum roll independently of the configured jewel. Alternatives are never summed; arbitrary user-entered outcome lists remain unassigned and excluded from totals. No probability, seed-specific mapping, roll compatibility, 1.0 verification, DPS or cross-jewel stacking is implied.
 
+### Build stat overview
+
+The planner includes a collapsible build-wide additive stat ledger. It separates historical, reported preview, estimated, projected and historical ascendancy sources. Configured jewel radius changes are shown as signed deltas only when the socket and passive are allocated. Alternative pool scenarios are excluded, unsupported affixes and overlapping jewel effects are flagged rather than summed. Radius visibility does not unequip a configured jewel. Unknown or complex modifiers remain listed for manual review. This is a partial passive modifier summary, not a character simulation or DPS prediction.
+
 ## For developers
 
 - [Generic graph JSON](data/community-tree.json): node coordinates, annotations, observed and projected edges, confirmed adjacency and confidence metadata.
