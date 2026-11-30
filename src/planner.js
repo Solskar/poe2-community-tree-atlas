@@ -97,7 +97,7 @@ function radiusSummary(){
  if(!r){out.textContent=L('Rayons invalides : 0 ≤ intérieur < extérieur.','Invalid radii: 0 ≤ inner < outer.','Ungültige Radien: 0 ≤ innen < außen.');return}
  out.append(el('p',activeSide()===0?L('Géométrie et valeurs historiques 0.5.','Historical 0.5 geometry and values.','Historische Geometrie und Werte 0.5.'):L('Aperçu 1.0 : couverture approximative, valeurs historiques non confirmées.','1.0 preview: approximate coverage, unconfirmed historical values.','1.0-Vorschau: ungefähre Abdeckung, historische Werte nicht bestätigt.'),'muted'));
  const kinds=['small','attribute','notable','keystone','jewel','other'],labels=[L('Petits','Small','Klein'),L('Attributs','Attributes','Attribute'),L('Notables','Notables','Notables'),L('Keystones','Keystones','Keystones'),L('Joyaux','Sockets','Sockel'),L('Autres / inconnus','Other / unknown','Andere / unbekannt')];
- const kind=n=>kinds.slice(0,-1).includes(n.kind)?n.kind:'other';
+ const kind=n=>{if(n.kind==='small'){const old=activeSide()===0?n:(n.oldId&&OLD[n.oldId.slice(1)]);if(old&&/^(attribute|strength|dexterity|intelligence)$/i.test(old.name||'')&&old.stats?.length===1&&/^\+\d+ to (?:any )?(?:Attribute|Strength|Dexterity|Intelligence)$/i.test(clean(old.stats[0])))return 'attribute'}return kinds.slice(0,-1).includes(n.kind)?n.kind:'other'};
  const category=n=>labels[kinds.indexOf(kind(n))];
  const sourceLabels={historical:'0.5',observed:L('Tooltip rapporté 1.0','Reported 1.0 tooltip','Gemeldeter 1.0-Tooltip'),reported:L('Source officielle rapportée','Reported official source','Gemeldete offizielle Quelle'),estimated:L('Estimation','Estimate','Schätzung'),projected:L('Projection 0.5','0.5 projection','0.5-Projektion')};
  function stats(n){
