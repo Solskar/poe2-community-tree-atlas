@@ -65,6 +65,12 @@ The main Atlas keeps mapping modes in their own toolbar. **Data & backups** grou
 
 Select a radius socket, then paste English jewel modifier lines. Recognized Time-Lost-style additions and increases to small/notable passive effects, selected attribute and damage/stat transformations, and notable replacements are displayed per passive. Affected and allocated affected notables are counted separately. Original stat provenance is retained. The example is illustrative, not an actual item roll. Complex, overlapping or unsupported modifiers are flagged; no stacking across sockets, game rounding or DPS calculation is attempted. Both socket and passive allocation are required for actual benefits. Historical projections remain uncertain in 1.0.
 
+### Jewel analysis workspace
+
+The single **Jewel analysis** shortcut opens the radius panel. Enable the radius preview and select one or several sockets; the comparison table switches the detailed analysis to the chosen socket. Notables are displayed first, with original modifiers and provenance on the left and configured or hypothetical effects on the right. Small passives and attributes follow. A separate gain ledger reports signed incremental changes for allocated socket + passives, and the unconstrained full-radius scenario. Only recognized simple additive values are summed; complex effects and unknown original replacements are listed separately.
+
+The embedded historical Time-Lost candidate pool is extracted from PoB ModJewel.lua (pinned blob in data/jewel-affix-pool.json), retaining positive-weight entries for small/notable passives and general effect scaling. Filter by base and preview one minimum or maximum roll independently of the configured jewel. Alternatives are never summed; arbitrary user-entered outcome lists remain unassigned and excluded from totals. No probability, seed-specific mapping, roll compatibility, 1.0 verification, DPS or cross-jewel stacking is implied.
+
 ## For developers
 
 - [Generic graph JSON](data/community-tree.json): node coordinates, annotations, observed and projected edges, confirmed adjacency and confidence metadata.
