@@ -1,0 +1,29 @@
+name: Tree mapping contribution
+description: Submit your exported Atlas JSON for review
+title: "[Mapping] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No coding needed. In the Atlas, click **Submit my contribution**, then download your JSON file. This issue and its attachments will be public.
+  - type: textarea
+    id: contribution
+    attributes:
+      label: JSON contribution
+      description: Drag and drop your exported PoE2_Tree_contribution.json here. If upload fails, paste the JSON in a fenced code block. Wait for any upload to finish before submitting.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Region, notes or public evidence (optional)
+      description: Tell us what you checked or provide public source URLs and timestamps.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Contribution terms
+      options:
+        - label: I am entitled to share this submission and dedicate my original observations under CC0 1.0 as described in CONTRIBUTING.md. I am not granting rights in third-party assets or data.
+          required: true
+        - label: I understand that this submission is public and contains no private information.
+          required: true
