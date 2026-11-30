@@ -1,0 +1,11 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {parse,evaluate}=require('../src/jewel-effects.js');
+const run=(kind,lines,text)=>evaluate(kind,lines,parse(text).rules);
+test('Time-Lost adds only to intended type',()=>{let t='Notable Passive Skills in Radius also grant 5% increased Chaos Damage';assert.deepEqual(run('notable',[],t).added,['5% increased Chaos Damage']);assert.equal(run('small',[],t).affected,false)});
+test('small effect excludes attributes',()=>{let t='20% increased Effect of Small Passive Skills in Radius';assert.equal(run('attribute',['+5 to Strength'],t).affected,false);assert.equal(run('small',['10% increased Chaos Damage'],t).changes[0].after,'12% increased Chaos Damage')});
+test('attribute conversion replaces original modifier',()=>{let t='Strength from Passives in Radius is Transformed to Dexterity';assert.equal(run('attribute',['+5 to Strength'],t).changes[0].after,'+5 to Dexterity')});
+test('proportional conversion',()=>{let t='Increases and Reductions to Life in Radius are Transformed to apply to Mana at 50% of their value';assert.equal(run('notable',['10% increased maximum Life'],t).changes[0].after,'5% increased maximum Mana')});
+test('unknown affixes are not applied',()=>{assert.equal(parse('Mystery modifier').unsupported.length,1);assert.equal(run('notable',[],'Mystery modifier').affected,false)});
+test('overlapping conversions are not invented',()=>{let t='Strength from Passives in Radius is Transformed to Dexterity\nStrength from Passives in Radius is Transformed to Intelligence';let r=run('attribute',['+5 to Strength'],t);assert.equal(r.changes.length,0);assert.equal(r.notes.length,1)});
+test('conditional scaling flagged',()=>{let r=run('notable',['10% increased Chaos Damage while moving'],'20% increased Effect of Notable Passive Skills in Radius');assert.equal(r.changes.length,0);assert.equal(r.notes.length,1)});
