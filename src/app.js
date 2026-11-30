@@ -263,7 +263,7 @@ function manualPoint(code){let m=/^B-P-(0|[1-9]\d*)-(0|[1-9]\d*)$/.exec(code||''
 function pointFor(code){if(typeof code!=='string'||code.length>40)return null;return betaNode(code)||manualPoint(code)}
 function ensurePoint(code){let p=pointFor(code);if(p?.manual)manual[code]=p;return p}
 function state(){return {entries,manual,newNodes,conflicts,edgeRecords,author:$('author').value,lang}}
-function saved(){try{localStorage.setItem(STORE,JSON.stringify(state()))}catch{}}
+function saved(){if(new URLSearchParams(location.search).get('view')==='planner')return;try{localStorage.setItem(STORE,JSON.stringify(state()))}catch{}}
 function snapshot(){history.push(JSON.stringify(state()));if(history.length>75)history.shift()}
 function restore(s){entries=s.entries;manual=s.manual||{};newNodes=s.newNodes||[];conflicts=s.conflicts||[];edgeRecords=s.edgeRecords||[];edgePick=[null,null];$('author').value=s.author||'';selection=[null,null];reviewOld=null;newPick=null;setLanguage(s.lang||lang)}
 function status(fr,en){$('status').textContent=en?t(fr,en):fr}
