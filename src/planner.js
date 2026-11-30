@@ -42,18 +42,43 @@ function radiusValues(){
 function covered(center,n,r){const dx=n.x-center.x,dy=n.y-center.y,d=dx*dx+dy*dy;return n.id!==center.id&&d>=r.innerPx*r.innerPx-1e-8&&d<=r.outerPx*r.outerPx+1e-8}
 function radiusCandidates(center,r){return [...cache.nodes.values()].filter(n=>covered(center,n,r)&&n.kind!=='decorative'&&n.kind!=='class_start')}
 function radiusSummary(){
- const out=$('radiusResults');out.replaceChildren();
+ const out=$('radiusResults'),opened=new Set([...out.querySelectorAll('details[open]')].map(e=>e.dataset.socket));out.replaceChildren();
  if(!$('radiusEnabled').checked||!cache)return;
- const r=radiusValues();
- if(!r){out.textContent=msg('Rayons invalides : 0 ≤ intérieur < extérieur.','Invalid radii: 0 ≤ inner < outer.','Ungültige Radien: 0 ≤ innen < außen.');return}
- const note=document.createElement('p');note.className='muted';note.textContent=activeSide()===0?msg('Géométrie historique 0.5. Couverture géométrique, pas une simulation des affixes.','Historical 0.5 geometry. Geometric coverage, not an affix simulation.','Historische Geometrie 0.5. Geometrische Abdeckung, keine Affixsimulation.'):msg('Aperçu 1.0 : rayon et positions approximatifs, passifs non relevés éventuellement absents.','1.0 preview: approximate radius and positions; undocumented passives may be missing.','1.0-Vorschau: angenäherter Radius und Positionen; nicht erfasste Knoten können fehlen.');
- out.append(note);
- for(const [i,id] of [...radiusCenters].entries()){
-  const center=cache.nodes.get(id);if(!center||center.kind!=='jewel')continue;
-  const ns=radiusCandidates(center,r),small=ns.filter(n=>['small','attribute'].includes(n.kind)).length,notable=ns.filter(n=>n.kind==='notable').length,allocated=ns.filter(n=>chosen.has(n.id)).length,unknown=ns.filter(n=>!['small','attribute','notable','keystone','jewel'].includes(n.kind)).length;
-  const line=document.createElement('p');line.style.borderLeft='3px solid '+radiusColors[i%radiusColors.length];line.style.paddingLeft='8px';
-  line.textContent=id+' · '+msg('Dans le rayon : ','In radius: ','Im Radius: ')+ns.length+' · '+msg('Petits : ','Small: ','Klein: ')+small+' · '+msg('Notables : ','Notables: ','Bedeutend: ')+notable+' · '+msg('Alloués : ','Allocated: ','Gewählt: ')+allocated+' · '+msg('Non classés : ','Unclassified: ','Unklassifiziert: ')+unknown+(chosen.has(id)?'':msg(' · socket non alloué',' · socket not allocated',' · Sockel nicht gewählt'));
-  const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent=msg('Passifs couverts','Covered passives','Abgedeckte Knoten');details.append(summary);const list=document.createElement('div');list.textContent=ns.map(n=>(chosen.has(n.id)?'✓ ':'')+(n.name||n.id)+' ['+n.id+']').join(' · ');details.append(list);out.append(line,details)
+ const r=radiusValues(),L=msg;
+ const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
+ const table=(headers,rows)=>{const wrap=el('div',undefined,'radiusTableWrap'),t=el('table',undefined,'radiusTable'),head=el('thead'),hr=el('tr');headers.forEach(h=>hr.append(el('th',h)));head.append(hr);t.append(head);const body=el('tbody');for(const row of rows){const tr=el('tr');for(const value of row){const td=el('td');if(value instanceof Node)td.append(value);else td.textContent=value;tr.append(td)}body.append(tr)}t.append(body);wrap.append(t);return wrap};
+ if(!r){out.textContent=L('Rayons invalides : 0 ≤ intérieur < extérieur.','Invalid radii: 0 ≤ inner < outer.','Ungültige Radien: 0 ≤ innen < außen.');return}
+ out.append(el('p',activeSide()===0?L('Géométrie et valeurs historiques 0.5.','Historical 0.5 geometry and values.','Historische Geometrie und Werte 0.5.'):L('Aperçu 1.0 : couverture approximative. Les valeurs historiques sont des hypothèses, pas des valeurs confirmées.','1.0 preview: approximate coverage. Historical values are projections, not confirmed values.','1.0-Vorschau: ungefähre Abdeckung. Historische Werte sind nicht bestätigt.'),'muted'));
+ const kinds=['small','attribute','notable','keystone','jewel','other'];
+ const labels=[L('Petits','Small','Klein'),L('Attributs','Attributes','Attribute'),L('Notables','Notables','Bedeutend'),L('Keystones','Keystones','Schlüssel'),L('Joyaux','Sockets','Sockel'),L('Autres / inconnus','Other / unknown','Andere / unbekannt')];
+ const kind=n=>kinds.slice(0,-1).includes(n.kind)?n.kind:'other';
+ const category=n=>labels[kinds.indexOf(kind(n))];
+ const sourceLabels={historical:'0.5',observed:L('Tooltip rapporté 1.0','Reported 1.0 tooltip','Gemeldeter 1.0-Tooltip'),reported:L('Source officielle rapportée','Reported official source','Gemeldete offizielle Quelle'),estimated:L('Estimation','Estimate','Schätzung'),projected:L('Projection 0.5','0.5 projection','0.5-Projektion')};
+ function stats(n){
+  const groups=activeSide()===0?[['historical',n.stats]]:[['observed',n.observedStats],['reported',n.reportedOfficialStats],['estimated',n.estimatedStats],['projected',n.projectedHistoricalStats]];
+  // Display only the strongest available evidence for each node; do not combine alternative stat sets.
+  for(const [source,lines] of groups)if(Array.isArray(lines)&&lines.some(x=>typeof x==='string'&&x.trim()))return {source,lines:[...new Set(lines.filter(x=>typeof x==='string'&&x.trim()).map(clean))]};
+  return {source:null,lines:[]};
+ }
+ const records=[...radiusCenters].map((id,i)=>({id,i,center:cache.nodes.get(id)})).filter(x=>x.center?.kind==='jewel').map(x=>({...x,ns:radiusCandidates(x.center,r)}));
+ if(!records.length){out.append(el('p',L('Clique sur un socket pour comparer sa couverture.','Click a socket to compare coverage.','Sockel anklicken, um die Abdeckung zu vergleichen.')));return}
+ const socketLabel=x=>{const e=el('span',x.id,'radiusSocket');e.style.borderLeftColor=radiusColors[x.i%radiusColors.length];return e};
+ out.append(table([L('Socket','Socket','Sockel'),L('Total','Total','Gesamt'),...labels,L('Alloués','Allocated','Gewählt'),L('Socket alloué','Socket allocated','Sockel gewählt')],records.map(x=>[socketLabel(x),x.ns.length,...kinds.map(k=>x.ns.filter(n=>kind(n)===k).length),x.ns.filter(n=>chosen.has(n.id)).length,chosen.has(x.id)?'✓':'—'])));
+ for(const x of records){
+  const section=el('details',undefined,'radiusSocketDetails');section.dataset.socket=x.id;section.open=opened.has(x.id)||records.length===1;
+  section.append(el('summary',x.id+' · '+x.ns.length+' '+L('passifs couverts','covered passives','abgedeckte Knoten')));
+  const rows=x.ns.map(n=>({n,...stats(n)})).sort((a,b)=>kinds.indexOf(kind(a.n))-kinds.indexOf(kind(b.n))||(a.n.name||a.n.id).localeCompare(b.n.name||b.n.id));
+  const identified=rows.filter(q=>q.lines.length).length;
+  section.append(el('p',identified+' / '+rows.length+' '+L('passifs avec des bonus renseignés','passives with available modifiers','Knoten mit bekannten Modifikatoren'),'muted'));
+  section.append(el('h3',L('Bonus identifiés','Identified modifiers','Bekannte Modifikatoren')));
+  const groups=new Map();
+  for(const q of rows)for(const line of q.lines){const k=JSON.stringify([q.source,line]);if(!groups.has(k))groups.set(k,{source:q.source,line,ids:new Set(),allocated:new Set()});const g=groups.get(k);g.ids.add(q.n.id);if(chosen.has(q.n.id))g.allocated.add(q.n.id)}
+  section.append(el('p',L('Occurrences par texte et provenance. Ces bonus appartiennent aux passifs : ils ne sont pas automatiquement accordés par le joyau.','Occurrences by exact text and provenance. These are passive modifiers, not automatic jewel bonuses.','Vorkommen nach Text und Quelle. Dies sind passive Modifikatoren, keine automatischen Juwelenboni.'),'muted'));
+  if(groups.size)section.append(table([L('Bonus','Modifier','Modifikator'),L('Source','Source','Quelle'),L('Passifs','Passives','Knoten'),L('Alloués','Allocated','Gewählt')],[...groups.values()].sort((a,b)=>b.ids.size-a.ids.size||a.line.localeCompare(b.line)).map(g=>[g.line,sourceLabels[g.source],g.ids.size,g.allocated.size])));
+  else section.append(el('p',L('Aucun bonus renseigné.','No modifiers available.','Keine Modifikatoren vorhanden.')));
+  section.append(el('h3',L('Détail des passifs couverts','Covered passive details','Details der abgedeckten Knoten')));
+  section.append(table([L('Passif / ID','Passive / ID','Knoten / ID'),L('Type','Type','Typ'),L('Alloué','Allocated','Gewählt'),L('Bonus identifiés','Identified modifiers','Bekannte Modifikatoren'),L('Source','Source','Quelle')],rows.map(q=>{const name=el('div');name.append(el('strong',q.n.name||q.n.id));if(q.n.name)name.append(el('small',q.n.id,'radiusId'));const bonuses=el('div');if(q.lines.length)q.lines.forEach(line=>bonuses.append(el('div',line)));else bonuses.textContent=L('Non renseigné','Unknown','Unbekannt');return [name,category(q.n),chosen.has(q.n.id)?'✓':'—',bonuses,sourceLabels[q.source]||'—']})));
+  out.append(section);
  }
 }
 function radiusPick(id){
