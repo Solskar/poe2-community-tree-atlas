@@ -61,6 +61,10 @@ References: [PoB radius definitions](https://github.com/PathOfBuildingCommunity/
 
 The main Atlas keeps mapping modes in their own toolbar. **Data & backups** groups imports, exports and moderation, while **View options** groups visual filters. The dedicated planner shows version and budget controls above the map, a sticky points/ascendancy/projection counter, quick radius toggle and undo, and searches the currently displayed tree. No allocation or contribution schema changes.
 
+### Jewel modifier preview
+
+Select a radius socket, then paste English jewel modifier lines. Recognized Time-Lost-style additions and increases to small/notable passive effects, selected attribute and damage/stat transformations, and notable replacements are displayed per passive. Affected and allocated affected notables are counted separately. Original stat provenance is retained. The example is illustrative, not an actual item roll. Complex, overlapping or unsupported modifiers are flagged; no stacking across sockets, game rounding or DPS calculation is attempted. Both socket and passive allocation are required for actual benefits. Historical projections remain uncertain in 1.0.
+
 ## For developers
 
 - [Generic graph JSON](data/community-tree.json): node coordinates, annotations, observed and projected edges, confirmed adjacency and confidence metadata.
