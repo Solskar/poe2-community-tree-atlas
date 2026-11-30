@@ -4,11 +4,22 @@ An unofficial, non-commercial community effort to reconstruct the Path of Exile 
 
 **Status: experimental preview v0.1.0 (Atlas V7.2).** Not affiliated with or endorsed by Grinding Gear Games. Not an official tree, a data leak, or a supported Path of Building import.
 
+## Start contributing in 3 minutes
+
+**[▶ Open the interactive Atlas](https://solskar.github.io/poe2-community-tree-atlas/)** — no installation or game account needed.
+
+1. Choose a small area of the tree and select a mode: **Match nodes**, **New nodes**, **Review**, or **Connections**.
+2. Record what you can actually see in the 1.0 preview. For connections, select two adjacent nodes and save the observation. Use the background and confirmed-edge filters to check your work.
+3. Click **Submit my contribution** in the top bar and download your contribution JSON.
+4. Open the [GitHub contribution form](https://github.com/Solskar/poe2-community-tree-atlas/issues/new?template=contribution.yml), add a short title, drag in the JSON file, optionally add evidence, tick both contribution terms and click **Create**.
+
+A free GitHub account is needed only for submitting. Even a few carefully checked nodes or links are welcome! Your work stays in your browser until you submit it; the maintainer reviews submissions before merging them into the dataset.
+
 ## Use the Atlas
 
-- Once GitHub Pages is enabled, open the [interactive Atlas](https://solskar.github.io/poe2-community-tree-atlas/).
+- Open the [interactive Atlas](https://solskar.github.io/poe2-community-tree-atlas/).
 - Alternatively, download `index.html` from the repository and open it in a modern desktop browser. It is self-contained and does not require a server, installation or game account.
-- The default interface language is English; French is also available.
+- The default interface language is English; French and German are also available.
 
 ![Atlas preview](docs/atlas-preview.png)
 
