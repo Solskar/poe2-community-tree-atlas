@@ -67,9 +67,10 @@ Select a radius socket, then paste English jewel modifier lines. Recognized Time
 
 ### Jewel analysis workspace
 
-The single **Jewel analysis** shortcut opens the radius panel. Enable the radius preview and select one or several sockets; the comparison table switches the detailed analysis to the chosen socket. Notables are displayed first, with original modifiers and provenance on the left and configured or hypothetical effects on the right. Small passives and attributes follow. A separate gain ledger reports signed incremental changes for allocated socket + passives, and the unconstrained full-radius scenario. Only recognized simple additive values are summed; complex effects and unknown original replacements are listed separately.
+The planner is primarily a visualization tool until the official 1.0 data is available. Toggle **Jewel analysis** to reveal the compact radius controls above the tree. Click a socket to inspect it without spending points; the latest selected socket is the active circle. Previously selected sockets remain available through the selector, and other circles are optional. Search the historical Time-Lost affix pool by text and choose one modifier to preview at a time. Custom radii and manually entered modifiers are optional advanced controls.
 
-The embedded historical Time-Lost candidate pool is extracted from PoB ModJewel.lua (pinned blob in data/jewel-affix-pool.json), retaining positive-weight entries for small/notable passives and general effect scaling. Filter by base and preview one minimum or maximum roll independently of the configured jewel. Alternatives are never summed; arbitrary user-entered outcome lists remain unassigned and excluded from totals. No probability, seed-specific mapping, roll compatibility, 1.0 verification, DPS or cross-jewel stacking is implied.
+The coverage panel beneath the map shows notables first with original stats and potential effects side by side, collapsible small/other passives, and one partial incremental gain summary. Historical data and projected values are distinguished; no alternatives are combined, and no global character-stat or DPS calculation is implied.
+
 
 ## For developers
 
