@@ -57,6 +57,10 @@ In the dedicated build planner, enable **Jewel radius tool** and click any class
 
 References: [PoB radius definitions](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/dev/src/Modules/Data.lua), [game constants](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/dev/src/Data/Misc.lua), [radius membership](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/dev/src/Classes/PassiveTree.lua).
 
+### Interface navigation
+
+The main Atlas keeps mapping modes in their own toolbar. **Data & backups** groups imports, exports and moderation, while **View options** groups visual filters. The dedicated planner shows version and budget controls above the map, a sticky points/ascendancy/projection counter, quick radius toggle and undo, and searches the currently displayed tree. No allocation or contribution schema changes.
+
 ## For developers
 
 - [Generic graph JSON](data/community-tree.json): node coordinates, annotations, observed and projected edges, confirmed adjacency and confidence metadata.
