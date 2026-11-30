@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RiGTp20tRbWaWqMHF1m2XKd0u0Zle5nvBytjKVTNMPY='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; font-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PoE2 · Passive Tree Community Atlas</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PtQPF2CdoPlpTq3YGPYBZiapk0OIJSzMrheR5mlM8Wo='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; font-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PoE2 · Passive Tree Community Atlas</title><style>
 :root{color-scheme:dark;--bg:#10151d;--panel:#19222e;--line:#344355;--muted:#a7b4c5;--fg:#e7edf6;--old:#75d8c5;--beta:#f0b875;--new:#6ccbf4;--accent:#c0a9fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif}header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 20px;border-bottom:1px solid var(--line)}h1{font-size:21px;margin:0 0 4px}h2{font-size:15px;margin:0}p{margin:6px 0}small,.muted{color:var(--muted);font-size:12px}button,input,select,textarea{font:inherit;background:#253142;color:var(--fg);border:1px solid #46566a;border-radius:6px;padding:7px 10px}button{cursor:pointer}button:hover{background:#35465b}button:disabled{opacity:.4;cursor:default}button.primary{background:#365e88;border-color:#5f95c5}button.good{background:#235747;border-color:#4d9c83}button.bad{background:#66343c;border-color:#a25c66}button.active{background:#554579;border-color:var(--accent)}input[type=checkbox]{accent-color:var(--accent)}input[type=range]{padding:0;width:100px}label{display:inline-flex;align-items:center;gap:6px}.actions,.toolbar,.tabs{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.toolbar{padding:9px 14px;background:var(--panel);border-bottom:1px solid var(--line)}.tabs{padding:10px 14px 0}.tabs button{padding:9px 13px}.tabs .spacer{flex:1}.metrics{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px}.metric{padding:5px 10px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:12px}.metric b{color:var(--fg);font-size:14px;margin-right:4px}.maps{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 8px}.map,.panel{min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden}.maphead,.mapfoot{padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}.mapfoot{color:var(--muted);font-size:12px;min-height:32px}.old{color:var(--old)}.new{color:var(--beta)}canvas{display:block;width:100%;height:49vh;min-height:280px;background:#0c1118;touch-action:none;cursor:crosshair}.work{margin:0 14px 8px;padding:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.work[hidden], [hidden]{display:none!important}.pick{flex:1;min-width:150px;overflow-wrap:anywhere}.pick strong{display:block;font-size:14px}.field{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:130px}.field span{color:var(--muted);font-size:12px}.field.grow{flex:1}.field input,.field select,.field textarea{width:100%}.status{margin:0 14px 8px;min-height:21px;color:#b2dfce;overflow-wrap:anywhere}.lower{padding:0 14px 16px}.panel.pad{padding:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.scroll{max-height:300px;overflow:auto;margin-top:8px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:8px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{position:sticky;top:0;background:var(--panel);color:var(--muted)}td button{font-size:12px;padding:4px 7px}.tooltip{position:fixed;z-index:20;pointer-events:none;max-width:340px;background:#101720f7;border:1px solid #7887a2;padding:8px 11px;border-radius:6px;white-space:pre-line;display:none;line-height:1.5;box-shadow:0 4px 18px #0008}.tooltip b{color:#f5d695;display:block}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}#output{width:100%;height:140px;font:12px ui-monospace,monospace;resize:vertical;margin-top:8px}details{margin:0 14px 10px;border:1px solid var(--line);border-radius:7px;padding:9px 12px;background:#161e29}summary{cursor:pointer;color:#c4d3e4}code{color:#b6d7f5}#search{width:220px}#reviewDetails{max-width:620px;display:block}#conflictText{white-space:pre-wrap;overflow-wrap:anywhere}.newFields{display:flex;flex:3;flex-wrap:wrap;gap:8px}.newFields .field{flex:1}.wide{flex-basis:100%!important}@media(max-width:900px){header{padding:12px}.maps{padding:0 6px 6px;gap:5px}.maphead small{display:none}.maphead h2{font-size:13px}canvas{height:42vh;min-height:220px}.mapfoot{min-height:45px}.work,.status{margin-inline:6px}.lower{padding-inline:6px}.toolbar{padding:8px}.tabs{padding-inline:8px}.field{min-width:110px}header{flex-wrap:wrap}}
 
 .inspectgrid,.comparegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 14px 8px}.inspectgrid .panel,.comparegrid .panel{padding:10px 12px}.inspectgrid pre,.comparegrid pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px system-ui;line-height:1.55;margin:7px 0;color:#dce7f3;max-height:180px;overflow:auto}.inspectgrid h2{margin-bottom:4px}.inspectgrid textarea{width:100%;resize:vertical}.insfields{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}.insfields label{flex:1;min-width:120px}.insfields input,.insfields select{width:100%}.reviewbar{padding:10px 14px;border:1px solid var(--line);border-radius:8px;margin:0 14px 8px;background:var(--panel)}.reviewbar .comparegrid{margin:8px 0}.reviewbar .panel{background:#121b26}.reviewbar pre{max-height:210px}.reviewbar .actions{margin:6px 0}.reviewbar input[type=text]{min-width:220px;flex:1}.reviewbar h2{margin-bottom:6px}.reviewbar .warning{color:#f5b46b}.reviewbar .muted{white-space:pre-wrap}.reviewbar .journal{max-height:130px;overflow:auto;font-size:12px}.changedtext{color:#f5b46b}@media(max-width:700px){.inspectgrid,.comparegrid{grid-template-columns:1fr}.inspectgrid,.reviewbar{margin-inline:6px}}
@@ -766,6 +766,12 @@ poolRoll:['Valeur du roll','Roll value','Wurfwert'],
 poolHelp:['Pool PoB historique : les options sont alternatives, non cumulées. Le filtre indique les bases compatibles d’après les poids positifs exportés, pas les combinaisons garanties en 1.0.','Historical PoB pool: options are alternatives, not cumulative. Base filter uses exported positive weights; combinations and 1.0 availability are not guaranteed.','Historischer PoB-Pool: Alternativen, nicht kumulativ. Basen nach positiven Gewichten; 1.0 nicht bestätigt.'],
 poolCustom:['Autres transformations possibles (une alternative par ligne, non cumulées)','Other possible outcomes (one alternative per line; not summed)','Andere mögliche Ergebnisse (eine Alternative pro Zeile, nicht addiert)']
 });
+Object.assign(words,{
+buildStatsTitle:['Bilan des statistiques du build','Build stat overview','Build-Statistikübersicht'],
+buildStatsShow:['Afficher le bilan','Show breakdown','Übersicht anzeigen'],
+buildStatsHide:['Masquer le bilan','Hide breakdown','Übersicht ausblenden'],
+buildStatsQuick:['Statistiques','Build stats','Build-Werte']
+});
 for(const [k,v] of Object.entries(words)){I[k]=v.slice(0,2);DE_UI[k]=v[2]}
 const msg=(fr,en,de)=>lang==='fr'?fr:lang==='de'?de:en;
 let root=null,chosen=new Set(),past=[],ascChosen=new Set(),ascTree=null,ascNodes=[],cache=null;
@@ -805,8 +811,63 @@ $('jewelEffectClear').onclick=()=>{jewelEffects.delete($('jewelEffectSocket').va
 for(const [id,field] of [['jewelPoolBase','base'],['jewelPoolCandidate','candidate'],['jewelPoolRoll','roll'],['jewelCustomPool','custom']]){
  $(id)[field==='custom'?'oninput':'onchange']=()=>{const socket=$('jewelEffectSocket').value;if(!socket)return;const p={...selectedPool(socket),[field]:$(id).value};if(field==='base')p.candidate='';poolSettings.set(socket,p);radiusSummary()}
 }
+function buildStats(){
+ if(mode!=='planner'||!cache)return;
+ const L=msg,out=$('buildStatsResults'),r=radiusValues();
+ const bucketNames={historical:'0.5',observed:L('1.0 · tooltip rapporté','1.0 · reported tooltip','1.0 · gemeldeter Tooltip'),reported:L('1.0 · source rapportée','1.0 · reported source','1.0 · gemeldete Quelle'),estimated:L('1.0 · estimation','1.0 · estimated','1.0 · Schätzung'),projected:L('Projection 0.5','0.5 projection','0.5-Projektion'),ascendancy:L('Ascendance 0.5','0.5 ascendancy','Aufstieg 0.5'),unknown:L('Inconnu','Unknown','Unbekannt')};
+ const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
+ function statSet(n){
+  const groups=activeSide()===0?[['historical',n.stats]]:[['observed',n.observedStats],['reported',n.reportedOfficialStats],['estimated',n.estimatedStats],['projected',n.projectedHistoricalStats]];
+  for(const [bucket,lines] of groups)if(Array.isArray(lines)&&lines.some(x=>typeof x==='string'&&x.trim()))return {bucket,lines:[...new Set(lines.filter(x=>typeof x==='string'&&x.trim()).map(clean))]};
+  return {bucket:'unknown',lines:[]};
+ }
+ const warnings=[],sockets=[];
+ if(r){for(const id of radiusCenters){
+  if(!chosen.has(id))continue;
+  const n=cache.nodes.get(id),text=jewelEffects.get(id)||'';if(!n||!text.trim())continue;
+  const parsed=AtlasJewelEffects.parse(text);sockets.push({n,parsed});
+  if(parsed.unsupported.length)warnings.push(id+': '+parsed.unsupported.join(' · '));
+ }}else if(radiusCenters.size)warnings.push(L('Rayon invalide : effets des joyaux omis.','Invalid radius: jewel effects omitted.','Ungültiger Radius: Juweleneffekte ausgelassen.'));
+ const connectedMain=connected(cache.adj,root,chosen).size===chosen.size;
+ if(!connectedMain)warnings.push(L('Allocation déconnectée : bilan de la sélection, pas un build valide.','Disconnected allocation: selection breakdown, not a valid build.','Nicht verbundene Auswahl: kein gültiger Build.'));
+ if(mainCost(chosen)>budget('plannerBudget')||ascCost(ascChosen)>budget('ascBudget'))warnings.push(L('Budget dépassé.','Point budget exceeded.','Punktebudget überschritten.'));
+ const nodes=[];
+ for(const id of chosen){
+  const n=cache.nodes.get(id);if(!n){nodes.push({id,name:id,bucket:'unknown',lines:[],effects:[]});continue}
+  // A socket is not a passive-stat source; its item modifiers outside the radius are not simulated.
+  if(n.kind==='jewel')continue;
+  const st=statSet(n);let k=n.kind;
+  if(k==='small'){const old=activeSide()===0?n:(n.oldId&&OLD[n.oldId.slice(1)]);if(old&&/^(attribute|strength|dexterity|intelligence)$/i.test(old.name||'')&&old.stats?.length===1&&/^\+\d+ to (?:any )?(?:Attribute|Strength|Dexterity|Intelligence)$/i.test(clean(old.stats[0])))k='attribute'}
+  const effects=[];
+  if(r)for(const socket of sockets){if(!covered(socket.n,n,r))continue;if(socket.parsed.unsupported.length){effects.push({affected:false,added:[],changes:[],notes:[L('Affixes incomplets : effets du socket non totalisés.','Incomplete affixes: socket effects not totalled.','Unvollständige Affixe: Effekte nicht summiert.')]});continue}
+   effects.push(AtlasJewelEffects.evaluate(k,st.lines,socket.parsed.rules));
+  }
+  nodes.push({id,name:n.name||id,...st,effects});
+ }
+ for(const n of ascNodes)if(ascChosen.has(n.id)&&!n.start)nodes.push({id:'ASC:'+n.id,name:n.name||n.id,bucket:'ascendancy',lines:(n.stats||[]).map(clean),effects:[]});
+ const result=AtlasJewelEffects.summarizeBuild(nodes);
+ $('buildStatsCoverage').textContent=result.coverage.known+' / '+result.coverage.nodes+' '+L('passifs alloués avec des stats renseignées','allocated passives with available modifiers','gewählte Knoten mit bekannten Werten')+' · '+sockets.length+' '+L('joyaux configurés et alloués','configured allocated jewels','konfigurierte gewählte Juwelen');
+ $('buildStatsToggle').textContent=tr(out.hidden?'buildStatsShow':'buildStatsHide');$('buildStatsToggle').setAttribute('aria-expanded',String(!out.hidden));
+ if(out.hidden)return;
+ const wasOpen=out.querySelector('details')?.open||false;out.replaceChildren();
+ out.append(el('p',L('Sommes partielles de modificateurs additifs, par provenance. Les valeurs 1.0 ne sont pas garanties. Les gains des joyaux sont des écarts, sans scénarios alternatifs, équipement, DPS ni arrondis du jeu.','Partial additive modifier sums by evidence source. 1.0 values are not guaranteed. Jewel gains are deltas; no alternative scenarios, gear, DPS or game rounding.','Partielle additive Summen nach Quelle. 1.0-Werte nicht bestätigt. Juwelen-Differenzen ohne Alternativen, Ausrüstung, DPS oder Spielrundung.'),'muted'));
+ if(warnings.length)for(const warning of warnings)out.append(el('p',warning,'radiusConversion'));
+ const wrap=el('div',undefined,'buildStatsTable'),table=el('table'),head=el('thead'),hr=el('tr');
+ [L('Statistique','Stat','Wert'),L('Provenance','Evidence','Quelle'),L('Passifs','Passives','Knoten'),L('Écart joyaux','Jewel delta','Juwelen-Differenz'),L('Sous-total','Subtotal','Zwischensumme')].forEach(t=>hr.append(el('th',t)));head.append(hr);table.append(head);
+ const body=el('tbody'),fmt=(v,key)=>{const n=Math.round(v*10000)/10000;return (n>0?'+':'')+n+(key.startsWith('% ')?'%':'')};
+ for(const [key,values] of [...result.totals].sort((a,b)=>a[0].localeCompare(b[0]))){for(const bucket of Object.keys(bucketNames)){
+  const base=values[bucket]||0,jewel=values['jewel:'+bucket]||0;if(!base&&!jewel)continue;
+  const row=el('tr');row.append(el('td',key.replace(/^% /,'')),el('td',bucketNames[bucket]),el('td',fmt(base,key)),el('td',fmt(jewel,key),jewel<0?'loss':jewel>0?'gain':''),el('td',fmt(base+jewel,key)));body.append(row)
+ }}
+ table.append(body);wrap.append(table);if(body.childNodes.length)out.append(wrap);else out.append(el('p',L('Aucun modificateur additif reconnu.','No recognized additive modifiers.','Keine erkannten additiven Modifikatoren.'),'muted'));
+ if(result.unresolved.length){
+  const d=el('details');d.open=wasOpen;d.append(el('summary',result.unresolved.length+' '+L('modificateurs inconnus ou non totalisés','unknown or non-totalled modifiers','unbekannte oder nicht summierte Modifikatoren')));
+  const list=el('div',undefined,'buildStatsUnresolved');for(const u of result.unresolved){const p=el('p');p.append(el('strong',u.name+' · '),document.createTextNode(u.text),el('small',' · '+(bucketNames[u.bucket.replace(/^jewel:/,'')]||u.bucket)));list.append(p)}d.append(list);out.append(d)
+ }
+}
+$('buildStatsToggle').onclick=()=>{$('buildStatsResults').hidden=!$('buildStatsResults').hidden;buildStats()};
 function radiusSummary(){
- const out=$('radiusResults');out.replaceChildren();effectConfig();
+ const out=$('radiusResults');out.replaceChildren();effectConfig();buildStats();
  if(!$('radiusEnabled').checked||!cache)return;
  const r=radiusValues(),L=msg;
  const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
@@ -986,7 +1047,7 @@ if(dedicated){
  quick.append(quickMetric('uiQuickPoints','','quickPoints'),quickMetric('uiQuickAsc','asc','quickAsc'),quickMetric('uiQuickRisk','risk','quickRisk'));
  const actions=document.createElement('div');actions.className='quickTools';
  function jump(label,target){const b=document.createElement('button');b.dataset.i=label;b.onclick=()=>$(target).scrollIntoView({block:'start'});return b}
- actions.append(jump('uiQuickSettings','plannerPanel'));const toggle=document.createElement('button');toggle.id='quickRadius';toggle.dataset.i='uiQuickJewels';toggle.onclick=()=>{$('jewelRadiusPanel').scrollIntoView({block:'start'})};actions.append(toggle);const undo=document.createElement('button');undo.id='quickUndo';undo.dataset.i='undo';undo.onclick=()=>$('plannerUndo').click();actions.append(undo);quick.append(actions);document.querySelector('.maps').before(quick);
+ actions.append(jump('uiQuickSettings','plannerPanel'),jump('buildStatsQuick','buildStatsPanel'));const toggle=document.createElement('button');toggle.id='quickRadius';toggle.dataset.i='uiQuickJewels';toggle.onclick=()=>{$('jewelRadiusPanel').scrollIntoView({block:'start'})};actions.append(toggle);const undo=document.createElement('button');undo.id='quickUndo';undo.dataset.i='undo';undo.onclick=()=>$('plannerUndo').click();actions.append(undo);quick.append(actions);document.querySelector('.maps').before(quick);
  const oldRefresh=refresh;refresh=function(){oldRefresh();$('quickPoints').textContent=$('plannerCount').textContent;$('quickAsc').textContent=$('ascCount').textContent;$('quickRisk').textContent=$('plannerRisk').textContent;$('quickUndo').disabled=$('plannerUndo').disabled};
  const oldRadiusChange=$('radiusEnabled').onchange;
  function radiusUI(){const on=$('radiusEnabled').checked;$('radiusControls').hidden=!on;toggle.classList.toggle('active',on);toggle.title=on?msg('Rayon actif','Radius active','Radius aktiv'):msg('Rayon inactif','Radius inactive','Radius inaktiv')}
