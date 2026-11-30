@@ -215,5 +215,15 @@ if(dedicated){
  const back=document.createElement('button');back.id='plannerBack';back.dataset.i='plannerBack';back.onclick=()=>{const u=new URL(location.href);u.searchParams.delete('view');location.href=u.href};document.querySelector('header .actions').append(back);
  switchMode('planner');showVersion();
 }
+const dataMenu=$('dataMenu');
+dataMenu.addEventListener('click',e=>{if(e.target.closest('button'))dataMenu.open=false});
+document.addEventListener('pointerdown',e=>{if(dataMenu.open&&!dataMenu.contains(e.target))dataMenu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dataMenu.open){dataMenu.open=false;dataMenu.querySelector('summary').focus()}});
+if(dedicated){
+ const panel=$('plannerPanel'),map=document.querySelector('.maps');
+ panel.style.scrollMarginTop='64px';$('jewelRadiusPanel').style.scrollMarginTop='64px';
+ const settings=document.querySelector('.plannerControls');
+ map.before(settings);settings.classList.add('plannerTopControls');
+}
 setLanguage(lang);
 })();
