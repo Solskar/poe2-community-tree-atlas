@@ -50,6 +50,8 @@ poolHelp:['Pool PoB historique : les options sont alternatives, non cumulées. L
 poolCustom:['Autres transformations possibles (une alternative par ligne, non cumulées)','Other possible outcomes (one alternative per line; not summed)','Andere mögliche Ergebnisse (eine Alternative pro Zeile, nicht addiert)']
 });
 Object.assign(words,{
+jewelCoverageJump:['Voir les passifs couverts','View coverage','Abgedeckte Knoten anzeigen'],
+radiusSmall:['Petit','Small','Klein'],radiusMedium:['Moyen','Medium','Mittel'],radiusLarge:['Grand','Large','Groß'],radiusVeryLarge:['Très grand','Very large','Sehr groß'],
 jewelVisualHint:['Clique sur un socket de l’arbre. Sélectionne ensuite un affixe pour explorer ses effets.','Click a socket on the tree, then choose a modifier to explore its effects.','Wähle einen Sockel im Baum und danach einen Modifikator.'],
 jewelAdvancedRadius:['Rayon personnalisé','Custom radius','Benutzerdefinierter Radius'],
 jewelCompareCircles:['Autres cercles','Other circles','Andere Kreise'],
@@ -95,10 +97,11 @@ function effectConfig(){
  const entries=poolEntries(p.base).filter(e=>e.id===p.candidate||!query||e.text.toLowerCase().includes(query)).sort((a,b)=>Number(b.target==='notable')-Number(a.target==='notable')||a.text.localeCompare(b.text));
  const options=[['',msg('Choisir un affixe…','Choose a modifier…','Modifikator auswählen…')],...entries.map(e=>[e.id,e.text])];syncOptions($('jewelPoolCandidate'),options,options.some(o=>o[0]===p.candidate)?p.candidate:'');
  $('jewelPoolRoll').closest('label').hidden=!$('jewelPoolCandidate').value;
- if($('radiusPreset').value==='custom')$('radiusAdvanced').open=true;
+ $('jewelCompareCircles').closest('label').hidden=ids.length<2;$('jewelCoverageJump').disabled=!id;
 }
 $('jewelEffectSocket').onchange=()=>{radiusSummary();requestDraw()};
 $('jewelCompareCircles').onchange=requestDraw;
+$('jewelCoverageJump').onclick=()=>$('jewelRadiusPanel').scrollIntoView({block:'start'});
 $('jewelAffixSearch').oninput=effectConfig;
 $('jewelEffectLines').oninput=()=>{const id=$('jewelEffectSocket').value;if(id)jewelEffects.set(id,$('jewelEffectLines').value);radiusSummary()};
 $('jewelEffectExample').onclick=()=>{const id=$('jewelEffectSocket').value;if(id){jewelEffects.set(id,'Notable Passive Skills in Radius also grant 5% increased Chaos Damage');radiusSummary()}};
@@ -111,7 +114,7 @@ function radiusSummary(){
  if(!$('radiusEnabled').checked||!cache)return;
  const r=radiusValues(),L=msg;
  const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
- const table=(headers,rows)=>{const wrap=el('div',undefined,'radiusTableWrap'),t=el('table',undefined,'radiusTable'),head=el('thead'),hr=el('tr');headers.forEach(h=>hr.append(el('th',h)));head.append(hr);t.append(head);const body=el('tbody');for(const row of rows){const tr=el('tr');for(const value of row){const td=el('td');if(value instanceof Node)td.append(value);else td.textContent=value;tr.append(td)}body.append(tr)}t.append(body);wrap.append(t);return wrap};
+
  if(!r){out.textContent=L('Rayons invalides : 0 ≤ intérieur < extérieur.','Invalid radii: 0 ≤ inner < outer.','Ungültige Radien: 0 ≤ innen < außen.');return}
  out.append(el('p',activeSide()===0?L('Géométrie et valeurs historiques 0.5.','Historical 0.5 geometry and values.','Historische Geometrie und Werte 0.5.'):L('Aperçu 1.0 : couverture approximative, valeurs historiques non confirmées.','1.0 preview: approximate coverage, unconfirmed historical values.','1.0-Vorschau: ungefähre Abdeckung, historische Werte nicht bestätigt.'),'muted'));
  const kinds=['small','attribute','notable','keystone','jewel','other'],labels=[L('Petits','Small','Klein'),L('Attributs','Attributes','Attribute'),L('Notables','Notables','Notables'),L('Keystones','Keystones','Keystones'),L('Joyaux','Sockets','Sockel'),L('Autres / inconnus','Other / unknown','Andere / unbekannt')];
@@ -173,9 +176,9 @@ function radiusSummary(){
  out.append(section);
 }
 function radiusPick(id){
- const n=cache?.nodes.get(id);if(!n||n.kind!=='jewel'){say('Sélectionne un socket de joyau.','Select a jewel socket.','Wähle einen Juwelensockel.');return}
+ const n=cache?.nodes.get(id);if(!n||n.kind!=='jewel'){$('jewelModeHint').textContent=msg('Sélectionne un emplacement de joyau sur l’arbre.','Select a jewel socket on the tree.','Wähle einen Juwelensockel im Baum.');return}
  if(!radiusCenters.has(id)){radiusCenters.add(id);$('jewelEffectSocket').append(new Option(id,id))}$('jewelEffectSocket').value=id;
- say('','','');radiusSummary();requestDraw();
+ $('jewelModeHint').textContent=tr('jewelVisualHint');say('','','');radiusSummary();requestDraw();
 }
 $('radiusPreset').onchange=()=>{const v=$('radiusPreset').value;if(v!=='custom'){$('radiusOuter').value=[1000,1150,1300,1500][Number(v)];$('radiusInner').value=0}else $('radiusAdvanced').open=true;radiusSummary();requestDraw()};
 for(const id of ['radiusOuter','radiusInner','radiusIncrease'])$(id).oninput=()=>{if(id!=='radiusIncrease')$('radiusPreset').value='custom';radiusSummary();requestDraw()};
