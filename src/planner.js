@@ -224,6 +224,10 @@ if(dedicated){
  panel.style.scrollMarginTop='64px';$('jewelRadiusPanel').style.scrollMarginTop='64px';
  const settings=document.querySelector('.plannerControls');
  map.before(settings);settings.classList.add('plannerTopControls');
+ const side=activeSide();const heading=document.querySelector('header h1');heading.textContent='PoE2 · Build Planner';
+ const subtitle=document.querySelector('header [data-i="subtitle"]');subtitle.dataset.i='uiPlannerSubtitle';
+ I.uiPlannerSubtitle=['Simulation expérimentale · valeurs historiques et aperçu 1.0','Experimental planning · historical and 1.0 preview data'];DE_UI.uiPlannerSubtitle='Experimentelle Planung · historische Daten und 1.0-Vorschau';
+ const versionTitle=()=>{const v=activeSide()===0;document.body.classList.toggle('planner-historical',v)};const versionHandler=$('plannerVersion').onchange;$('plannerVersion').onchange=()=>{versionHandler();versionTitle()};versionTitle();
 }
 setLanguage(lang);
 })();
