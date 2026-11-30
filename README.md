@@ -54,4 +54,4 @@ The Atlas has no account, analytics, backend or application-initiated network co
 
 ## Credits and rights
 
-See [CREDITS.md](CREDITS.md) for data and asset provenance and scope. No license in this repository grants rights to third-party game assets. The maintainer must finalize the code/data licensing decision and source attribution before public release.
+See [CREDITS.md](CREDITS.md) for data and asset provenance and scope. No license in this repository grants rights to third-party game assets. Original application code is licensed under [MIT](LICENSE). Original community observations contributed under the project terms are dedicated under [CC0 1.0](docs/CC0-DATA.md). This does not license GGG data, images, historical modifiers or third-party contributions without permission. See [licensing scope](docs/LICENSING.md) and [contribution terms](CONTRIBUTING.md).
